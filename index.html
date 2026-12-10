@@ -3,94 +3,139 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#153f35">
+
 <title>Mi Dinero · Finanzas Responsables</title>
 
 <style>
+
 :root {
-  --ink: #153f35;
-  --green: #d8ee94;
-  --paper: #f5f6f0;
-  --muted: #63736b;
-  --line: #e1e6dc;
-  --red: #ae453d;
+  --green: #153f35;
+  --lime: #d8ee94;
+  --background: #f5f6f0;
   --white: #ffffff;
+  --text: #203d34;
+  --muted: #6c7b72;
+  --border: #e0e6dc;
+  --red: #b34b43;
+  --positive: #28774c;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 16px system-ui, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-button, input, select, textarea { font: inherit; }
-button { cursor: pointer; }
-button:disabled { opacity: .45; cursor: not-allowed; }
+button, input, select, textarea {
+  font: inherit;
+}
 
-button:focus-visible, input:focus-visible,
-textarea:focus-visible, select:focus-visible {
-  outline: 3px solid #c68d38;
+button {
+  cursor: pointer;
+}
+
+button, input, select, textarea {
+  transition: background .15s, border-color .15s;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d5b66d;
   outline-offset: 3px;
 }
 
 header {
   background: white;
-  padding: 22px 5%;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
 }
 
-.brand {
-  font-size: 24px;
+.logo {
+  font-size: 25px;
   font-weight: 800;
   letter-spacing: -1px;
 }
 
-.brand span {
-  background: var(--ink);
-  color: var(--green);
-  padding: 7px 11px;
+.logo-icon {
+  display: inline-block;
+  background: var(--green);
+  color: var(--lime);
   border-radius: 12px;
-  margin-right: 9px;
+  padding: 4px 12px;
+  margin-right: 8px;
 }
 
-.pill {
-  font-size: 11px;
-  border: 1px solid var(--line);
-  padding: 8px 13px;
-  border-radius: 30px;
+.tag {
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 7px 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
 }
 
 main {
-  max-width: 1180px;
+  max-width: 1200px;
+  padding: 35px 24px 60px;
   margin: auto;
-  padding: 32px 24px 70px;
 }
 
 h1 {
-  font-size: clamp(30px, 5vw, 45px);
+  font-size: clamp(30px, 5vw, 46px);
   letter-spacing: -1.7px;
-  margin: 8px 0;
+  line-height: 1.15;
+  margin: 10px 0;
 }
 
-h2 { font-size: 22px; margin: 0 0 18px; }
-h3 { font-size: 17px; margin: 0 0 10px; }
-p { line-height: 1.65; }
-.muted { color: var(--muted); }
-.small { font-size: 13px; }
-.positive { color: #2c744b; }
-.negative { color: var(--red); }
+h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 12px 0;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--red);
+}
 
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.7px;
   font-size: 11px;
   font-weight: 800;
   color: var(--muted);
@@ -99,33 +144,43 @@ p { line-height: 1.65; }
 .tabs {
   display: flex;
   gap: 5px;
-  margin: 26px 0 15px;
-  border-bottom: 1px solid var(--line);
+  margin: 28px 0 20px;
+  border-bottom: 1px solid var(--border);
   overflow-x: auto;
 }
 
 .tabs button {
-  background: none;
+  background: transparent;
   border: 0;
-  padding: 15px;
+  padding: 15px 18px;
   color: var(--muted);
   white-space: nowrap;
+  border-bottom: 3px solid transparent;
 }
 
 .tabs button.active {
-  color: var(--ink);
-  border-bottom: 3px solid var(--ink);
+  border-bottom-color: var(--green);
+  color: var(--green);
   font-weight: 750;
 }
 
-.section { display: none; }
-.section.active { display: block; }
+.tabs button:hover {
+  background: #eaf0e5;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
 
 .card {
-  padding: 24px;
+  padding: 25px;
   background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
   margin-bottom: 20px;
 }
 
@@ -137,79 +192,99 @@ p { line-height: 1.65; }
 
 .stats {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 15px;
 }
 
 .balance {
-  background: var(--ink);
+  background: var(--green);
   color: white;
-  border: 0;
 }
 
-.balance .muted { color: #d4e0d9; }
+.balance .eyebrow,
+.balance .muted {
+  color: #d8e6db;
+}
 
 .amount {
-  font-size: 34px;
+  font-size: clamp(25px, 3.5vw, 36px);
   font-weight: 750;
   letter-spacing: -1px;
-  margin: 12px 0;
+  margin: 10px 0;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .btn {
+  background: var(--green);
+  color: white;
   border: 0;
   border-radius: 10px;
   padding: 12px 18px;
-  background: var(--ink);
-  color: white;
   font-weight: 650;
 }
 
+.btn:hover {
+  background: #285748;
+}
+
 .btn.light {
-  background: var(--green);
-  color: var(--ink);
+  background: var(--lime);
+  color: var(--green);
+}
+
+.btn.light:hover {
+  background: #c6de83;
 }
 
 .btn.ghost {
   background: #edf2e8;
-  color: var(--ink);
+  color: var(--green);
+}
+
+.btn.ghost:hover {
+  background: #e0ead9;
 }
 
 .btn.danger {
-  background: #f8e9e6;
+  background: #f7e9e5;
   color: var(--red);
+}
+
+.btn.small-button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
 }
 
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  flex-wrap: wrap;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 20px 0 0;
 }
 
 label {
   display: block;
   font-size: 14px;
   font-weight: 650;
-  margin: 12px 0 8px;
+  margin: 13px 0 7px;
 }
 
 input, select, textarea {
   width: 100%;
-  border: 1px solid #b9c8b8;
-  padding: 12px;
+  border: 1px solid #bdcbbd;
   border-radius: 10px;
+  padding: 12px;
   background: white;
-  color: var(--ink);
+  color: var(--text);
 }
 
 textarea {
@@ -219,19 +294,30 @@ textarea {
 
 .tip {
   background: #eaf0df;
-  border-radius: 13px;
+  border-radius: 12px;
   padding: 17px;
   margin: 18px 0;
-  line-height: 1.6;
   font-size: 14px;
 }
 
 .event {
   background: #fcf0ed;
   border-left: 5px solid var(--red);
-  padding: 22px;
+  padding: 24px;
   border-radius: 12px;
   margin: 20px 0;
+}
+
+.cover {
+  background: var(--green);
+  color: white;
+  padding: 35px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.cover .eyebrow {
+  color: var(--lime);
 }
 
 .progress {
@@ -241,21 +327,26 @@ textarea {
 }
 
 .progress span {
-  height: 7px;
   flex: 1;
-  background: var(--line);
+  background: var(--border);
+  height: 7px;
   border-radius: 8px;
 }
 
-.progress span.done { background: #739c5a; }
-.progress span.current { background: var(--ink); }
+.progress span.current {
+  background: var(--green);
+}
+
+.progress span.visited {
+  background: #96b86c;
+}
 
 .bar {
   height: 12px;
   background: #edf1e9;
   border-radius: 10px;
   overflow: hidden;
-  margin: 14px 0;
+  margin: 15px 0;
 }
 
 .bar i {
@@ -268,61 +359,67 @@ textarea {
 table {
   border-collapse: collapse;
   width: 100%;
-  margin: 18px 0;
   font-size: 14px;
+  margin: 18px 0;
 }
 
-th, td {
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+td, th {
   padding: 11px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
 }
 
 th {
-  color: var(--muted);
   font-size: 12px;
   text-transform: uppercase;
+  color: var(--muted);
 }
 
-td:last-child { white-space: nowrap; }
+td:last-child {
+  white-space: nowrap;
+}
 
-.table-wrap { overflow-x: auto; }
+.table-wrap {
+  overflow-x: auto;
+}
 
 .entry {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
 }
 
-.entry:last-child { border: 0; }
+.entry:last-child {
+  border: 0;
+}
 
 .entry-info {
   flex: 1;
-  min-width: 0;
+  min-width: 120px;
   overflow-wrap: anywhere;
 }
 
-.entry-info strong { display: block; }
-
-.entry-amount {
-  white-space: nowrap;
-  font-weight: 700;
+.entry-info strong {
+  display: block;
 }
 
-.delete {
-  border: 0;
-  background: #f3f5ef;
-  color: var(--muted);
-  border-radius: 8px;
-  padding: 8px 12px;
+.entry-amount {
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 5px;
 }
 
 .chart {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
   margin: 24px 0;
 }
 
@@ -346,140 +443,238 @@ td:last-child { white-space: nowrap; }
   font-size: 13px;
 }
 
-.legend { flex: 1; }
-.legend-item { margin: 9px 0; font-size: 13px; }
+.legend {
+  flex: 1;
+  min-width: 0;
+}
+
+.legend-item {
+  margin: 9px 0;
+  font-size: 13px;
+}
 
 .dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   margin-right: 7px;
 }
 
 .question {
-  margin: 22px 0;
-  padding-top: 6px;
+  margin: 25px 0;
 }
 
-.question label { line-height: 1.55; }
-
-#notice, #feedback {
-  min-height: 23px;
-  font-size: 14px;
+.question label {
   line-height: 1.5;
-  margin: 12px 0;
+}
+
+.answer-feedback {
+  font-size: 13px;
+  margin: 8px 0;
 }
 
 .formula {
   background: #eff3ea;
   border-radius: 12px;
-  padding: 17px;
-  line-height: 1.9;
+  padding: 18px;
   font-family: ui-monospace, monospace;
   font-size: 14px;
+  line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
-.context-cover {
-  background: var(--ink);
-  color: white;
-  padding: 32px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-}
-
-.context-cover .eyebrow { color: var(--green); }
-.context-cover h1 { max-width: 750px; }
-
 .mission-banner {
   background: #eaf0df;
-  padding: 13px 17px;
   border-radius: 12px;
-  margin-bottom: 18px;
+  padding: 13px 18px;
+  margin: 18px 0;
+}
+
+#notice {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+#notice:empty {
+  display: none;
 }
 
 footer {
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.7;
   margin-top: 30px;
 }
 
-@media (max-width: 720px) {
-  main { padding: 24px 15px 50px; }
-  header { padding: 18px; }
-  .pill { font-size: 9px; }
-  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .balance { grid-column: 1 / -1; }
-  .grid { grid-template-columns: 1fr; gap: 0; }
-  .card { padding: 18px; border-radius: 15px; }
-  .amount { font-size: 27px; }
-  .chart { gap: 12px; }
-  .donut { width: 110px; height: 110px; }
-  .donut::before { width: 76px; height: 76px; }
-  .context-cover { padding: 22px; }
-  .tabs button { font-size: 14px; padding: 12px; }
+@media (max-width: 760px) {
+
+  header {
+    padding: 18px;
+  }
+
+  .tag {
+    font-size: 9px;
+  }
+
+  main {
+    padding: 25px 15px 45px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .balance {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .cover {
+    padding: 25px;
+  }
+
+  .tabs button {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .chart {
+    gap: 15px;
+  }
+
+  .donut {
+    width: 110px;
+    height: 110px;
+  }
+
+  .donut::before {
+    width: 76px;
+    height: 76px;
+  }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="brand"><span>m.</span>mi dinero</div>
-  <div class="pill">FINANZAS RESPONSABLES · LAB</div>
+
+  <div class="logo">
+    <span class="logo-icon">m.</span>mi dinero
+  </div>
+
+  <div class="tag">
+    FINANZAS RESPONSABLES · LAB
+  </div>
+
 </header>
 
 <main>
 
-  <div class="eyebrow">Tu laboratorio de decisiones</div>
+  <div class="eyebrow">
+    Economía y Emprendimiento
+  </div>
+
   <h1>Tu dinero, tus decisiones.</h1>
+
   <p class="muted">
-    Empieza desde cero. Registra, organiza y aprende a decidir.
+    Un laboratorio para aprender a gestionar tus recursos.
   </p>
 
+  <!-- PESTAÑAS EN EL ORDEN DE LA ACTIVIDAD -->
+
   <nav class="tabs" aria-label="Secciones">
-    <button data-tab="context" class="active">Contexto inicial</button>
-    <button data-tab="budget">Mi presupuesto</button>
-    <button data-tab="goals">Objetivos de ahorro</button>
-    <button data-tab="missions">Misiones</button>
-    <button data-tab="learn">Cómo se calcula</button>
+
+    <button data-tab="context" class="active">
+      Contexto inicial
+    </button>
+
+    <button data-tab="missions">
+      Misiones
+    </button>
+
+    <button data-tab="budget">
+      Mi presupuesto
+    </button>
+
+    <button data-tab="goals">
+      Objetivos de ahorro
+    </button>
+
+    <button data-tab="learn">
+      Cómo se calcula
+    </button>
+
   </nav>
 
   <div id="notice" role="status" aria-live="polite"></div>
 
-  <div id="missionBanner" class="mission-banner" hidden>
+  <div class="mission-banner">
+
     <div class="row">
-      <strong id="currentMission"></strong>
+
+      <div>
+        <strong id="currentMission">
+          Misión 1 de 7
+        </strong>
+
+        <div class="small muted">
+          Tu itinerario de aprendizaje
+        </div>
+      </div>
+
       <button class="btn ghost" data-go="missions">
-        Continuar misión
+        Ir a mi misión
       </button>
+
     </div>
+
   </div>
 
-  <!-- CONTEXTO INICIAL -->
+  <!-- =====================================
+       CONTEXTO INICIAL
+  ====================================== -->
 
   <section id="context" class="section active">
 
-    <div class="context-cover">
+    <div class="cover">
+
       <div class="eyebrow">
-        Economía y Emprendimiento · 4.º ESO
+        Situación de aprendizaje · 4.º ESO
       </div>
+
       <h1>Mi primer mes de independencia</h1>
-      <p>
-        ¿Llegar a fin de mes es suficiente?
-      </p>
+
+      <p>¿Llegar a fin de mes es suficiente?</p>
+
     </div>
 
     <div class="grid">
+
       <article class="card">
+
         <h2>Tu historia</h2>
 
         <p>
-          Imagina que tienes 20 años. Has conseguido
+          Imagina que tienes 20 años, has conseguido
           tu primer empleo y compartes piso en Murcia.
-          Por primera vez tienes que gestionar tu propio dinero.
+        </p>
+
+        <p>
+          Por primera vez tienes que gestionar
+          tus propios ingresos y gastos.
         </p>
 
         <p>
@@ -490,198 +685,391 @@ footer {
         </p>
 
         <p>
-          Además, necesitas un ordenador que cuesta
-          <strong>600 euros</strong> y te gustaría comprarlo
-          dentro de <strong>seis meses</strong>.
+          Además, quieres comprar un ordenador que cuesta
+          <strong>600 euros dentro de seis meses</strong>.
         </p>
 
         <p>
-          No puedes hacerlo todo. Tendrás que establecer
-          prioridades y tomar decisiones.
+          Tus recursos son limitados y tendrás que
+          decidir cómo utilizarlos.
         </p>
 
         <div class="tip">
-          Una buena planificación financiera no consiste
-          en gastar lo menos posible, sino en utilizar
-          tus recursos de forma coherente con tus objetivos.
+          ¿Cómo puedes disfrutar del presente,
+          alcanzar tus objetivos y estar preparado
+          para lo inesperado?
         </div>
+
       </article>
 
       <article class="card">
-        <h2>Tu misión</h2>
+
+        <h2>Tu reto</h2>
 
         <p>
-          Gestiona tus recursos durante un mes simulado.
-          Tendrás que completar siete misiones.
+          Durante esta actividad gestionarás un mes
+          simulado de tu vida económica.
         </p>
 
-        <ol style="line-height:2">
-          <li>Registrar tus primeros ingresos.</li>
-          <li>Organizar tus gastos básicos.</li>
-          <li>Elegir entre diferentes alternativas.</li>
-          <li>Planificar un objetivo de ahorro.</li>
-          <li>Afrontar una situación inesperada.</li>
-          <li>Reorganizar tu presupuesto.</li>
-          <li>Reflexionar sobre tus decisiones.</li>
+        <ol>
+          <li>Registrarás tus ingresos.</li>
+          <li>Organizarás tus gastos.</li>
+          <li>Elegirás entre distintas alternativas.</li>
+          <li>Planificarás un objetivo de ahorro.</li>
+          <li>Afrontarás una situación inesperada.</li>
+          <li>Revisarás tus decisiones.</li>
+          <li>Reflexionarás sobre lo aprendido.</li>
         </ol>
 
-        <p class="muted small">
-          Duración aproximada: una sesión de clase.
-          Todos los datos son ficticios.
+        <p>
+          Tu presupuesto comienza completamente vacío.
+          Introducirás tú mismo todos los movimientos.
         </p>
 
         <p>
-          Tu presupuesto empieza vacío. Deberás
-          introducir personalmente cada ingreso y gasto.
+          Puedes modificar tus decisiones, equivocarte,
+          volver atrás y comprobar qué ocurre.
         </p>
 
-        <button id="start" class="btn light">
+        <p class="small muted">
+          Duración orientativa: una sesión.
+          Todos los datos económicos son ficticios.
+        </p>
+
+        <button class="btn light" data-go="missions">
           Comenzar situación de aprendizaje
         </button>
+
       </article>
+
     </div>
+
+    <article class="card">
+
+      <h2>Cómo trabajar</h2>
+
+      <p>
+        Sigue las instrucciones de la pestaña Misiones.
+        Utiliza Mi presupuesto para registrar tus movimientos
+        y Objetivos de ahorro para gestionar tu hucha.
+      </p>
+
+      <p>
+        No hay una única manera correcta de organizar
+        tu dinero. Lo importante es que comprendas
+        las consecuencias de tus decisiones.
+      </p>
+
+      <p>
+        Al finalizar, descarga tu informe y entrégalo
+        a tu profesor.
+      </p>
+
+    </article>
+
   </section>
 
-  <!-- PRESUPUESTO -->
+  <!-- =====================================
+       MISIONES
+  ====================================== -->
+
+  <section id="missions" class="section">
+
+    <div id="missionContent"></div>
+
+  </section>
+
+  <!-- =====================================
+       PRESUPUESTO
+  ====================================== -->
 
   <section id="budget" class="section">
 
     <div class="stats">
-      <div class="card balance">
-        <div class="eyebrow" style="color:#d4e0d9">
-          Saldo disponible
+
+      <article class="card balance">
+
+        <div class="eyebrow">Saldo disponible</div>
+
+        <div id="available" class="amount">
+          0,00 €
         </div>
-        <div class="amount" id="available">0,00 €</div>
+
         <div class="small muted">
-          Después de gastos y ahorro reservado
+          Después de gastos y ahorro
         </div>
-      </div>
 
-      <div class="card">
-        <div class="eyebrow">Ingresos del mes</div>
-        <div class="amount" id="income">0,00 €</div>
-        <div class="small muted">Entradas registradas</div>
-      </div>
+      </article>
 
-      <div class="card">
-        <div class="eyebrow">Gastos del mes</div>
-        <div class="amount" id="expense">0,00 €</div>
-        <div class="small muted">Consumo e imprevistos</div>
-      </div>
+      <article class="card">
+
+        <div class="eyebrow">Ingresos</div>
+
+        <div id="income" class="amount positive">
+          0,00 €
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <div class="eyebrow">Gastos</div>
+
+        <div id="expense" class="amount negative">
+          0,00 €
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <div class="eyebrow">Ahorro reservado</div>
+
+        <div id="reserved" class="amount">
+          0,00 €
+        </div>
+
+      </article>
+
     </div>
 
     <div class="grid">
+
       <div>
+
         <article class="card">
-          <h2>Añadir movimiento</h2>
+
+          <h2 id="formTitle">Añadir movimiento</h2>
 
           <form id="entryForm">
-            <label for="entryType">Tipo de movimiento</label>
+
+            <label for="entryType">
+              Tipo de movimiento
+            </label>
+
             <select id="entryType">
               <option value="income">Ingreso</option>
               <option value="expense">Gasto</option>
             </select>
 
-            <label for="description">Concepto</label>
-            <input id="description" maxlength="80"
-              placeholder="Ej.: salario neto" required>
+            <label for="description">
+              Concepto
+            </label>
 
-            <label for="entryAmount">Importe (€)</label>
-            <input id="entryAmount" inputmode="decimal"
-              placeholder="Ej.: 50,00" required>
+            <input id="description"
+              placeholder="Ej.: Mi primer sueldo"
+              maxlength="100">
 
-            <label for="category">Categoría</label>
-            <select id="category"></select>
+            <label for="entryAmount">
+              Importe (€)
+            </label>
+
+            <input id="entryAmount"
+              inputmode="decimal"
+              placeholder="Ej.: 1100,00">
+
+            <label for="category">
+              Categoría
+            </label>
+
+            <input id="category"
+              list="categoryOptions"
+              placeholder="Elige o escribe una categoría">
+
+            <datalist id="categoryOptions"></datalist>
 
             <div class="actions">
-              <button class="btn light" type="submit">
+
+              <button id="saveEntry"
+                type="submit"
+                class="btn light">
+
                 Guardar movimiento
+
               </button>
+
+              <button id="cancelEdit"
+                type="button"
+                class="btn ghost"
+                hidden>
+
+                Cancelar edición
+
+              </button>
+
             </div>
+
           </form>
+
+          <p class="small muted">
+            Puedes registrar cualquier movimiento,
+            independientemente de la misión en la que estés.
+          </p>
+
         </article>
 
         <article class="card">
-          <h2>Movimientos del mes</h2>
+
+          <div class="row">
+
+            <h2>Movimientos del mes</h2>
+
+            <button id="clearEntries"
+              class="btn danger small-button">
+
+              Vaciar movimientos
+
+            </button>
+
+          </div>
+
           <div id="entries"></div>
+
         </article>
+
       </div>
 
       <div>
-        <article class="card">
-          <div class="eyebrow">Una mirada a tus hábitos</div>
-          <h2 style="margin-top:8px">¿Dónde va tu dinero?</h2>
 
-          <div class="chart">
-            <div id="donut" class="donut"
-              role="img" aria-label="Distribución de gastos"></div>
-            <div id="legend" class="legend"></div>
+        <article class="card">
+
+          <div class="eyebrow">
+            Una mirada a tus hábitos
           </div>
 
-          <div class="tip" id="budgetInsight"></div>
+          <h2 style="margin-top:8px">
+            ¿Dónde va tu dinero?
+          </h2>
+
+          <div class="chart">
+
+            <div id="donut"
+              class="donut"
+              role="img"
+              aria-label="Distribución de gastos">
+            </div>
+
+            <div id="legend" class="legend"></div>
+
+          </div>
+
+          <div id="budgetInsight" class="tip"></div>
+
         </article>
 
         <article class="card">
-          <h3 id="budgetGoalName">Tu objetivo de ahorro</h3>
 
-          <div class="amount" id="budgetSaved">0,00 €</div>
+          <h3 id="budgetGoalName">
+            Tu objetivo de ahorro
+          </h3>
+
+          <div id="budgetSaved" class="amount">
+            0,00 €
+          </div>
 
           <div class="bar">
             <i id="budgetGoalBar" style="width:0%"></i>
           </div>
 
-          <p id="budgetGoalText" class="small muted">
-            Todavía no has creado un objetivo.
-          </p>
+          <p id="budgetGoalText" class="small muted"></p>
 
           <button class="btn ghost" data-go="goals">
             Gestionar ahorro
           </button>
+
         </article>
+
+        <article class="card">
+
+          <h3>Tu situación financiera</h3>
+
+          <div id="financialSummary"></div>
+
+        </article>
+
       </div>
+
     </div>
+
+    <button class="btn ghost" data-go="missions">
+      Volver a las misiones
+    </button>
+
   </section>
 
-  <!-- OBJETIVOS DE AHORRO -->
+  <!-- =====================================
+       OBJETIVOS DE AHORRO
+  ====================================== -->
 
   <section id="goals" class="section">
 
     <div class="grid">
-      <article class="card">
-        <div class="eyebrow">Un paso cada vez</div>
-        <h2 style="margin-top:8px">Ponle nombre a tu ahorro</h2>
 
-        <p class="muted">
-          Reservar dinero reduce tu saldo disponible.
-          No es un gasto: sigue siendo tuyo.
-        </p>
+      <article class="card">
+
+        <div class="eyebrow">
+          Piensa en tu futuro
+        </div>
+
+        <h2 style="margin-top:8px">
+          Ponle nombre a tu ahorro
+        </h2>
 
         <form id="goalForm">
-          <label for="goalName">Nombre del objetivo</label>
-          <input id="goalName" maxlength="60" required>
 
-          <label for="goalTarget">Cantidad objetivo (€)</label>
-          <input id="goalTarget" inputmode="decimal" required>
+          <label for="goalName">
+            Nombre del objetivo
+          </label>
 
-          <label for="goalMonths">Plazo en meses</label>
-          <input id="goalMonths" type="number"
-            min="1" max="600" step="1" required>
+          <input id="goalName"
+            placeholder="Ej.: Ordenador"
+            maxlength="100">
+
+          <label for="goalTarget">
+            Cantidad objetivo (€)
+          </label>
+
+          <input id="goalTarget"
+            inputmode="decimal"
+            placeholder="Ej.: 600">
+
+          <label for="goalMonths">
+            Plazo en meses
+          </label>
+
+          <input id="goalMonths"
+            inputmode="numeric"
+            placeholder="Ej.: 6">
 
           <div class="actions">
-            <button type="submit" class="btn">
+
+            <button type="submit" class="btn light">
               Guardar objetivo
             </button>
+
+            <button id="deleteGoal"
+              type="button"
+              class="btn ghost">
+
+              Eliminar objetivo
+
+            </button>
+
           </div>
+
         </form>
 
-        <div id="goalDetails" class="tip">
-          Todavía no has creado un objetivo.
-        </div>
+        <div id="goalDetails" class="tip"></div>
+
       </article>
 
       <article class="card">
+
         <h2>Tu hucha</h2>
-        <div class="amount" id="saved">0,00 €</div>
+
+        <div id="saved" class="amount">
+          0,00 €
+        </div>
 
         <div class="bar">
           <i id="goalBar" style="width:0%"></i>
@@ -689,10 +1077,16 @@ footer {
 
         <p id="goalRemaining" class="muted"></p>
 
-        <label for="transferAmount">Cantidad (€)</label>
-        <input id="transferAmount" inputmode="decimal">
+        <label for="transferAmount">
+          Cantidad (€)
+        </label>
+
+        <input id="transferAmount"
+          inputmode="decimal"
+          placeholder="Ej.: 100">
 
         <div class="actions">
+
           <button id="reserve" class="btn">
             Reservar ahorro
           </button>
@@ -700,29 +1094,45 @@ footer {
           <button id="release" class="btn ghost">
             Devolver al saldo
           </button>
+
         </div>
 
-        <div class="tip">
-          No todo el dinero que tienes debe estar disponible
-          para gastar. Reservar una parte puede ayudarte
-          a alcanzar tus objetivos.
+        <label for="directSavings">
+          Modificar directamente el ahorro reservado
+        </label>
+
+        <input id="directSavings" inputmode="decimal">
+
+        <div class="actions">
+
+          <button id="setSavings" class="btn ghost">
+            Actualizar hucha
+          </button>
+
         </div>
+
+        <div id="savingInsight" class="tip"></div>
+
       </article>
+
     </div>
+
+    <button class="btn ghost" data-go="missions">
+      Volver a las misiones
+    </button>
+
   </section>
 
-  <!-- MISIONES -->
-
-  <section id="missions" class="section">
-    <div id="missionContent"></div>
-  </section>
-
-  <!-- EXPLICACIÓN -->
+  <!-- =====================================
+       CÓMO SE CALCULA
+  ====================================== -->
 
   <section id="learn" class="section">
 
     <div class="grid">
+
       <article class="card">
+
         <h2>Cuentas claras</h2>
 
         <div class="formula">
@@ -730,105 +1140,181 @@ footer {
           Ingresos − Gastos − Ahorro reservado
         </div>
 
-        <div id="liveFormula" class="formula"
-          style="margin-top:14px"></div>
+        <div id="liveFormula"
+          class="formula"
+          style="margin-top:15px">
+        </div>
 
         <p>
-          Reservar ahorro no aumenta tus gastos.
-          Simplemente trasladas dinero disponible a tu hucha.
+          Reservar ahorro no equivale a realizar un gasto.
+          El dinero sigue siendo tuyo, pero lo has destinado
+          a un objetivo futuro.
         </p>
 
-        <p>
-          Todos los cálculos se realizan en céntimos
-          para evitar errores de redondeo.
+        <h3 style="margin-top:25px">
+          Ahorro mensual necesario
+        </h3>
+
+        <div class="formula">
+          Cantidad objetivo ÷ Número de meses
+        </div>
+
+        <h3 style="margin-top:25px">
+          Tasa de ahorro
+        </h3>
+
+        <div class="formula">
+          (Ingresos − Gastos) ÷ Ingresos × 100
+        </div>
+
+        <p class="small muted">
+          El ahorro generado durante el mes no tiene por
+          qué coincidir con la cantidad que has reservado
+          expresamente en tu hucha.
         </p>
+
       </article>
 
       <article class="card">
+
         <h2>Antes de decidir</h2>
 
         <p>
-          <strong>Ingresos:</strong> cantidades de dinero
-          que recibes durante un periodo.
+          <strong>Ingresos:</strong>
+          cantidades de dinero que recibes durante
+          un periodo.
         </p>
 
         <p>
-          <strong>Gastos:</strong> dinero utilizado
-          para adquirir bienes, servicios o atender obligaciones.
+          <strong>Gastos:</strong>
+          cantidades destinadas a adquirir bienes,
+          servicios o atender obligaciones.
         </p>
 
         <p>
-          <strong>Ahorro:</strong> parte de los recursos
-          que no destinas al consumo presente.
+          <strong>Gastos fijos:</strong>
+          gastos periódicos de importe relativamente
+          estable.
         </p>
 
         <p>
-          <strong>Coste de oportunidad:</strong> valor
-          de la mejor alternativa a la que renuncias al elegir.
+          <strong>Gastos variables:</strong>
+          gastos cuyo importe cambia según el consumo
+          o las decisiones.
         </p>
 
         <p>
-          <strong>Margen de seguridad:</strong> recursos
-          disponibles para reaccionar ante acontecimientos
-          que no habías previsto.
+          <strong>Ahorro:</strong>
+          parte de los ingresos que no se destina
+          al gasto.
         </p>
 
-        <button id="reset" class="btn danger">
+        <p>
+          <strong>Coste de oportunidad:</strong>
+          valor de la mejor alternativa a la que
+          renuncias cuando eliges.
+        </p>
+
+        <p>
+          <strong>Margen de seguridad:</strong>
+          recursos disponibles para reaccionar ante
+          acontecimientos que no habías previsto.
+        </p>
+
+      </article>
+
+    </div>
+
+    <article class="card">
+
+      <h2>Tu actividad</h2>
+
+      <p>
+        Puedes descargar tu informe en cualquier momento
+        o reiniciar completamente la simulación.
+      </p>
+
+      <div class="actions">
+
+        <button id="downloadAnytime" class="btn">
+          Descargar informe
+        </button>
+
+        <button id="resetAll" class="btn danger">
           Reiniciar toda la actividad
         </button>
-      </article>
-    </div>
+
+      </div>
+
+    </article>
+
   </section>
 
   <footer>
-    Un entorno para aprender, sin dinero real.
-    No introduzcas datos personales.
-    Sin cuentas de usuario ni conexiones bancarias.
-    El progreso se guarda localmente cuando el navegador
-    permite utilizar su almacenamiento.
+
+    Economía y Emprendimiento · 4.º ESO<br>
+    Simulación educativa sin dinero real.
+    No introduzcas datos económicos personales o familiares.
+    El progreso se guarda en este navegador cuando
+    el almacenamiento local está disponible.
+
   </footer>
 
 </main>
 
 <script>
+
 "use strict";
 
 // ==========================================
-// 1. DATOS Y CONFIGURACIÓN
+// 1. CONFIGURACIÓN DE LA ACTIVIDAD
 // ==========================================
 
 const $ = id => document.getElementById(id);
 
-const STORAGE_KEY = "mi-dinero-sa-completa-v1";
+const STORAGE_KEY = "mi-dinero-libre-v3";
+
+const TITLES = [
+  "Tus primeros ingresos",
+  "El coste de vivir",
+  "No puedes tenerlo todo",
+  "Piensa en tu futuro",
+  "La vida no siempre sigue el plan",
+  "Reorganiza tu presupuesto",
+  "Reflexión final"
+];
 
 const INCOMES = [
-  ["Salario neto", 1100, "Trabajo"],
-  ["Trabajo puntual", 100, "Trabajo"]
+  ["Salario neto", "Trabajo", 1100],
+  ["Trabajo puntual", "Trabajo", 100]
 ];
 
 const BASIC = [
-  ["Alquiler de una habitación", 350, "Vivienda"],
-  ["Alimentación", 220, "Alimentación"],
-  ["Transporte", 60, "Transporte"],
-  ["Electricidad y agua", 50, "Suministros"],
-  ["Teléfono móvil", 15, "Comunicaciones"],
-  ["Productos de higiene", 25, "Cuidado personal"],
-  ["Suscripciones digitales", 20, "Ocio"],
-  ["Gimnasio", 30, "Ocio"]
+  ["Alquiler de una habitación", "Vivienda", 350],
+  ["Alimentación", "Alimentación", 220],
+  ["Transporte", "Transporte", 60],
+  ["Electricidad y agua", "Suministros", 50],
+  ["Teléfono móvil", "Comunicaciones", 15],
+  ["Productos de higiene", "Cuidado personal", 25],
+  ["Suscripciones digitales", "Ocio", 20],
+  ["Gimnasio", "Ocio", 30]
 ];
 
 const OPTIONS = [
-  ["Concierto", 75, "Ocio"],
-  ["Zapatillas nuevas", 90, "Ropa"],
-  ["Cena con amigos", 35, "Ocio"],
-  ["Videojuego", 60, "Ocio"],
-  ["Excursión", 50, "Ocio"],
-  ["Ropa", 65, "Ropa"],
-  ["Curso de formación", 80, "Formación"]
+  ["Concierto", "Ocio", 75],
+  ["Zapatillas nuevas", "Ropa", 90],
+  ["Cena con amigos", "Ocio", 35],
+  ["Videojuego", "Ocio", 60],
+  ["Excursión", "Ocio", 50],
+  ["Ropa", "Ropa", 65],
+  ["Curso de formación", "Formación", 80]
 ];
 
 const CATEGORIES = {
-  income: ["Trabajo", "Regalos", "Otros"],
+  income: [
+    "Trabajo", "Regalos", "Becas",
+    "Prestaciones", "Otros"
+  ],
   expense: [
     "Vivienda", "Alimentación", "Transporte",
     "Suministros", "Comunicaciones",
@@ -837,16 +1323,6 @@ const CATEGORIES = {
   ]
 };
 
-const TITLES = [
-  "Tus primeros ingresos",
-  "El coste de vivir",
-  "No puedes tenerlo todo",
-  "Piensa en tu futuro",
-  "Algo ha salido mal",
-  "Recupera el equilibrio",
-  "Reflexión final"
-];
-
 const COLORS = [
   "#315c48", "#91b76a", "#d5b66d",
   "#7596a6", "#b4867d", "#a9bca1",
@@ -854,598 +1330,915 @@ const COLORS = [
   "#d5a890", "#ae453d", "#adb9b0"
 ];
 
-const QUESTION_TEXT = {
-  q1: "¿Cuánto dinero recibirás en total este mes (€)?",
+const QUESTIONS = {
+
+  q1: "¿Cuánto suman los ingresos previstos de este mes?",
+
   q2: "¿Con cuál de los dos ingresos puedes contar con mayor seguridad el próximo mes? ¿Por qué?",
-  q3: "¿Cuánto suman los gastos previstos (€)?",
-  q4: "¿Cuánto dinero te queda después de estos gastos (€)?",
+
+  q3: "¿Cuánto suman los ocho gastos previstos?",
+
+  q4: "¿Cuánto dinero quedaría después de los gastos iniciales si registraras todos los ingresos y gastos indicados?",
+
   q5: "Identifica dos gastos fijos y dos gastos variables.",
+
   q6: "¿Todos los gastos fijos son necesarios? Justifica tu respuesta.",
+
   q7: "¿Qué compras o actividades has elegido? ¿Por qué?",
+
   q8: "Explica el coste de oportunidad de una de tus decisiones.",
-  q9: "¿Cuánto debes ahorrar cada mes para comprar el ordenador dentro de seis meses (€)?",
+
+  q9: "¿Cuánto deberías ahorrar cada mes para comprar el ordenador dentro de seis meses?",
+
   q10: "¿Por qué reservar dinero en tu hucha no equivale a realizar un gasto?",
+
   q11: "¿Consideras suficiente el dinero que te queda disponible? ¿Por qué?",
-  q12: "Antes de registrar la reparación, calcula cuál será tu nuevo saldo disponible (€).",
+
+  q12: "Antes de registrar la reparación, calcula cuál será tu nuevo saldo disponible.",
+
   q13: "¿Puedes afrontar la reparación sin utilizar el ahorro reservado? Explica tu respuesta.",
+
   q14: "¿Qué cambios has realizado y a qué has renunciado? Si no has necesitado cambios, explica por qué.",
+
   q15: "¿Cómo afectan tus decisiones al objetivo de comprar el ordenador?",
+
   q16: "¿Por qué puede ser peligroso gastar todo el dinero disponible?",
+
   q17: "Si pudieras volver al principio del mes, ¿qué decisión cambiarías? ¿Por qué?",
+
   q18: "¿Es posible gestionar bien el dinero y, aun así, tener dificultades económicas? Justifica tu respuesta.",
+
   q19: "Escribe una recomendación financiera para alguien que comienza a recibir sus primeros ingresos."
+
 };
 
+
+// ==========================================
+// 2. ESTADO INICIAL Y ALMACENAMIENTO
+// ==========================================
+
 function freshState() {
+
   return {
+
     entries: [],
+
     saved: 0,
+
     goal: {
       name: "",
       target: 0,
       months: 0
     },
-    started: false,
-    phase: 0,
-    answers: {},
-    attempts: {},
-    initial: null,
-    final: null,
-    eventApplied: false,
-    completed: false
-  };
-}
 
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
+    phase: 0,
+
+    visited: [0],
+
+    answers: {},
+
+    initial: null,
+
+    eventRevealed: false,
+
+    completed: false
+
+  };
+
 }
 
 function load() {
+
   try {
+
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return freshState();
 
-    const data = JSON.parse(raw);
-
-    if (
-      !Array.isArray(data.entries) ||
-      !Number.isInteger(data.phase) ||
-      data.phase < 0 ||
-      data.phase > 7 ||
-      !Number.isSafeInteger(data.saved) ||
-      data.saved < 0
-    ) {
+    if (!raw) {
       return freshState();
     }
 
-    return Object.assign(freshState(), data);
+    const data = JSON.parse(raw);
+
+    if (!data || !Array.isArray(data.entries)) {
+      return freshState();
+    }
+
+    const result = Object.assign(freshState(), data);
+
+    result.phase = Math.max(
+      0,
+      Math.min(7, Number(result.phase) || 0)
+    );
+
+    return result;
+
   } catch (error) {
+
     return freshState();
+
   }
+
 }
 
 let state = load();
+
 let activeTab = "context";
 
+let editingId = null;
+
+let storageWarning = false;
+
 function save() {
+
   try {
+
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify(state)
     );
+
   } catch (error) {
-    notice(
-      "El navegador no permite guardar el progreso. " +
-      "Mantén abierta esta página hasta terminar."
-    );
+
+    if (!storageWarning) {
+
+      storageWarning = true;
+
+      notice(
+        "El navegador no permite guardar el progreso. " +
+        "Mantén abierta la aplicación hasta terminar.",
+        true
+      );
+
+    }
+
   }
+
 }
 
+
+// ==========================================
+// 3. UTILIDADES Y CÁLCULOS
+// ==========================================
+
 function escapeHtml(value) {
+
   return String(value ?? "")
+
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-}
 
-function normalize(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
 }
 
 function money(cents) {
+
   return new Intl.NumberFormat("es-ES", {
+
     style: "currency",
+
     currency: "EUR"
+
   }).format(cents / 100);
+
 }
 
 function parseAmount(value) {
-  const clean = String(value).trim().replace(",", ".");
 
-  if (!/^-?\d+(\.\d{1,2})?$/.test(clean)) {
+  let text = String(value).trim();
+
+  if (!text) {
     return null;
   }
 
-  const cents = Math.round(Number(clean) * 100);
+  text = text.replace(/[\s€]/g, "");
 
-  return Number.isSafeInteger(cents) &&
-    Math.abs(cents) <= 100000000
-      ? cents
-      : null;
+  // Admite 1100, 1100.00 y 1.100,00.
+
+  if (text.includes(",")) {
+
+    text = text.replace(/\./g, "").replace(",", ".");
+
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(text)) {
+
+    text = text.replace(/\./g, "");
+
+  }
+
+  if (!/^[+-]?\d+(\.\d{1,2})?$/.test(text)) {
+    return null;
+  }
+
+  const cents = Math.round(Number(text) * 100);
+
+  return Number.isSafeInteger(cents)
+    ? cents
+    : null;
+
 }
 
 function totals(data = state) {
+
   let income = 0;
+
   let expense = 0;
 
   data.entries.forEach(entry => {
+
     if (entry.type === "income") {
+
       income += entry.amount;
+
     } else {
+
       expense += entry.amount;
+
     }
+
   });
 
   return {
+
     income,
+
     expense,
+
     saved: data.saved,
+
+    net: income - expense,
+
     available: income - expense - data.saved
+
   };
+
 }
 
 function snapshot() {
+
   return {
-    entries: clone(state.entries),
+
+    entries: JSON.parse(JSON.stringify(state.entries)),
+
     saved: state.saved,
-    goal: clone(state.goal),
+
+    goal: JSON.parse(JSON.stringify(state.goal)),
+
     totals: totals()
+
   };
+
 }
 
 function notice(message = "", error = false) {
+
   $("notice").textContent = message;
-  $("notice").className = error ? "negative" : "positive";
+
+  $("notice").className =
+    error ? "negative" : "positive";
+
 }
 
 function newId() {
+
   return Date.now().toString(36) +
     Math.random().toString(36).slice(2, 10);
+
 }
 
+
 // ==========================================
-// 2. NAVEGACIÓN
+// 4. NAVEGACIÓN LIBRE
 // ==========================================
 
 function go(tab) {
-  if (
-    tab !== "context" &&
-    tab !== "learn" &&
-    !state.started
-  ) {
-    notice("Lee el contexto inicial y comienza la actividad.", true);
-    tab = "context";
-  }
-
-  if (
-    tab === "goals" &&
-    state.started &&
-    state.phase < 3
-  ) {
-    notice("Los objetivos de ahorro se desbloquean en la misión 4.");
-    tab = "missions";
-  }
 
   activeTab = tab;
 
-  document.querySelectorAll(".section").forEach(section => {
-    section.classList.toggle("active", section.id === tab);
+  document.querySelectorAll(".section")
+    .forEach(section => {
+
+      section.classList.toggle(
+        "active",
+        section.id === tab
+      );
+
+    });
+
+  document.querySelectorAll("[data-tab]")
+    .forEach(button => {
+
+      const selected = button.dataset.tab === tab;
+
+      button.classList.toggle("active", selected);
+
+      if (selected) {
+
+        button.setAttribute("aria-current", "page");
+
+      } else {
+
+        button.removeAttribute("aria-current");
+
+      }
+
+    });
+
+  if (tab === "missions") {
+    renderMission();
+  }
+
+  if (tab === "goals") {
+    renderGoal();
+  }
+
+  if (tab === "budget") {
+    renderBudget();
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
 
-  document.querySelectorAll("[data-tab]").forEach(button => {
-    const selected = button.dataset.tab === tab;
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-current", selected ? "page" : "false");
-  });
-
-  if (tab === "missions") renderMission();
-  if (tab === "goals") renderGoal();
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 document.addEventListener("click", event => {
-  const tabButton = event.target.closest("[data-tab]");
-  const goButton = event.target.closest("[data-go]");
 
-  if (tabButton) {
-    notice();
-    go(tabButton.dataset.tab);
-  }
+  const button = event.target.closest("[data-tab], [data-go]");
 
-  if (goButton) {
-    notice();
-    go(goButton.dataset.go);
-  }
-});
-
-$("start").addEventListener("click", () => {
-  if (!state.started) {
-    state = freshState();
-    state.started = true;
-    save();
-    renderAll();
-  }
-
-  notice();
-  go("missions");
-});
-
-// ==========================================
-// 3. REGISTRO DE MOVIMIENTOS
-// ==========================================
-
-function updateCategories() {
-  const type = $("entryType").value;
-
-  $("category").innerHTML = CATEGORIES[type]
-    .map(category =>
-      `<option value="${escapeHtml(category)}">
-        ${escapeHtml(category)}
-      </option>`
-    ).join("");
-}
-
-$("entryType").addEventListener("change", updateCategories);
-
-function matchesRow(entry, row, type) {
-  return entry.type === type &&
-    normalize(entry.description) === normalize(row[0]) &&
-    entry.amount === row[1] * 100 &&
-    entry.category === row[2];
-}
-
-function hasRow(row, type) {
-  return state.entries.some(entry =>
-    matchesRow(entry, row, type)
-  );
-}
-
-function isBasic(entry) {
-  return BASIC.some(row =>
-    matchesRow(entry, row, "expense")
-  );
-}
-
-function isOption(entry) {
-  return OPTIONS.some(row =>
-    matchesRow(entry, row, "expense")
-  );
-}
-
-function canAdd(entry) {
-  if (!state.started || state.completed) return false;
-
-  if (state.phase === 0) {
-    return INCOMES.some(row =>
-      matchesRow(entry, row, "income")
-    );
-  }
-
-  if (state.phase === 1) {
-    return isBasic(entry);
-  }
-
-  if (state.phase === 2 || state.phase === 3) {
-    return isOption(entry);
-  }
-
-  return false;
-}
-
-$("entryForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const amount = parseAmount($("entryAmount").value);
-  const description = $("description").value.trim();
-
-  if (amount === null || amount <= 0 || !description) {
-    return notice("Introduce un concepto y un importe positivo válido.", true);
-  }
-
-  const entry = {
-    id: newId(),
-    type: $("entryType").value,
-    description,
-    amount,
-    category: $("category").value
-  };
-
-  if (!canAdd(entry)) {
-    return notice(
-      "Este movimiento no corresponde a la misión actual. " +
-      "Comprueba el concepto, el importe y la categoría.",
-      true
-    );
-  }
-
-  if (state.entries.some(existing =>
-    existing.type === entry.type &&
-    normalize(existing.description) === normalize(entry.description)
-  )) {
-    return notice("Este movimiento ya está registrado.", true);
-  }
-
-  if (
-    state.phase === 3 &&
-    entry.amount > totals().available
-  ) {
-    return notice(
-      "No dispones de saldo suficiente para añadir este gasto.",
-      true
-    );
-  }
-
-  state.entries.push(entry);
-
-  $("description").value = "";
-  $("entryAmount").value = "";
-
-  save();
-  renderAll();
-  notice("Movimiento registrado correctamente.");
-  $("description").focus();
-});
-
-function canDelete(entry) {
-  if (state.completed) return false;
-
-  if (state.phase === 0) {
-    return entry.type === "income";
-  }
-
-  if (state.phase === 1) {
-    return isBasic(entry);
-  }
-
-  if (
-    state.phase === 2 ||
-    state.phase === 3 ||
-    state.phase === 5
-  ) {
-    return isOption(entry);
-  }
-
-  return false;
-}
-
-$("entries").addEventListener("click", event => {
-  const button = event.target.closest("[data-delete]");
-  if (!button) return;
-
-  const entry = state.entries.find(e =>
-    e.id === button.dataset.delete
-  );
-
-  if (!entry || !canDelete(entry)) {
-    return notice("Este movimiento ya no puede modificarse.", true);
-  }
-
-  if (!confirm("¿Quieres eliminar " + entry.description + "?")) {
+  if (!button) {
     return;
   }
 
-  state.entries = state.entries.filter(e =>
-    e.id !== entry.id
-  );
+  notice();
 
-  save();
-  renderAll();
-  notice("Movimiento eliminado.");
+  go(button.dataset.tab || button.dataset.go);
+
 });
 
+
 // ==========================================
-// 4. OBJETIVOS Y HUCHA
+// 5. REGISTRO LIBRE DE MOVIMIENTOS
+// ==========================================
+
+function updateCategories() {
+
+  const type = $("entryType").value;
+
+  $("categoryOptions").innerHTML =
+    CATEGORIES[type].map(category =>
+
+      `<option value="${escapeHtml(category)}"></option>`
+
+    ).join("");
+
+}
+
+$("entryType").addEventListener("change", () => {
+
+  updateCategories();
+
+  $("category").value = "";
+
+});
+
+function resetEntryForm() {
+
+  editingId = null;
+
+  $("entryForm").reset();
+
+  $("formTitle").textContent = "Añadir movimiento";
+
+  $("saveEntry").textContent = "Guardar movimiento";
+
+  $("cancelEdit").hidden = true;
+
+  updateCategories();
+
+}
+
+$("entryForm").addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const amount = parseAmount($("entryAmount").value);
+
+  const type = $("entryType").value;
+
+  // Solo se comprueba que el importe sea válido.
+  // No se comprueba la misión, el saldo, la categoría,
+  // el concepto ni la coincidencia con otros registros.
+
+  if (amount === null || amount <= 0) {
+
+    return notice(
+      "Introduce un importe numérico mayor que cero. " +
+      "Para registrar una salida de dinero, elige Gasto.",
+      true
+    );
+
+  }
+
+  const description =
+    $("description").value.trim() ||
+    (type === "income"
+      ? "Ingreso sin nombre"
+      : "Gasto sin nombre");
+
+  const category =
+    $("category").value.trim() || "Otros";
+
+  if (editingId !== null) {
+
+    const existing = state.entries.find(
+      entry => entry.id === editingId
+    );
+
+    if (existing) {
+
+      existing.type = type;
+
+      existing.description = description;
+
+      existing.amount = amount;
+
+      existing.category = category;
+
+    }
+
+  } else {
+
+    state.entries.push({
+
+      id: newId(),
+
+      type,
+
+      description,
+
+      amount,
+
+      category
+
+    });
+
+  }
+
+  resetEntryForm();
+
+  save();
+
+  renderAll();
+
+  notice("Movimiento guardado correctamente.");
+
+});
+
+$("cancelEdit").addEventListener("click", () => {
+
+  resetEntryForm();
+
+  notice();
+
+});
+
+$("entries").addEventListener("click", event => {
+
+  const edit = event.target.closest("[data-edit]");
+
+  const remove = event.target.closest("[data-delete]");
+
+  if (edit) {
+
+    const entry = state.entries.find(
+      e => e.id === edit.dataset.edit
+    );
+
+    if (!entry) {
+      return;
+    }
+
+    editingId = entry.id;
+
+    $("entryType").value = entry.type;
+
+    updateCategories();
+
+    $("description").value = entry.description;
+
+    $("entryAmount").value =
+      (entry.amount / 100).toFixed(2).replace(".", ",");
+
+    $("category").value = entry.category;
+
+    $("formTitle").textContent = "Editar movimiento";
+
+    $("saveEntry").textContent = "Guardar cambios";
+
+    $("cancelEdit").hidden = false;
+
+    $("entryForm").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    $("description").focus();
+
+  }
+
+  if (remove) {
+
+    state.entries = state.entries.filter(
+      entry => entry.id !== remove.dataset.delete
+    );
+
+    if (editingId === remove.dataset.delete) {
+      resetEntryForm();
+    }
+
+    save();
+
+    renderAll();
+
+    notice("Movimiento eliminado.");
+
+  }
+
+});
+
+$("clearEntries").addEventListener("click", () => {
+
+  if (!confirm("¿Quieres eliminar todos los movimientos?")) {
+    return;
+  }
+
+  state.entries = [];
+
+  resetEntryForm();
+
+  save();
+
+  renderAll();
+
+  notice("Se han eliminado todos los movimientos.");
+
+});
+
+
+// ==========================================
+// 6. OBJETIVOS DE AHORRO SIN BLOQUEOS
 // ==========================================
 
 $("goalForm").addEventListener("submit", event => {
+
   event.preventDefault();
 
-  if (state.phase !== 3 || state.completed) {
-    return notice(
-      "El objetivo solo puede configurarse durante la misión 4.",
-      true
-    );
-  }
+  const targetText = $("goalTarget").value.trim();
 
-  const name = $("goalName").value.trim();
-  const target = parseAmount($("goalTarget").value);
-  const months = Number($("goalMonths").value);
+  const monthsText = $("goalMonths").value.trim();
+
+  const target = targetText
+    ? parseAmount(targetText)
+    : 0;
+
+  const months = monthsText
+    ? Number(monthsText)
+    : 0;
 
   if (
-    !name ||
     target === null ||
-    target <= 0 ||
+    target < 0 ||
     !Number.isInteger(months) ||
-    months < 1 ||
-    months > 600
+    months < 0
   ) {
-    return notice("Revisa los datos del objetivo.", true);
+
+    return notice(
+      "Introduce una cantidad y un plazo válidos.",
+      true
+    );
+
   }
 
-  state.goal = { name, target, months };
+  state.goal = {
+
+    name: $("goalName").value.trim(),
+
+    target,
+
+    months
+
+  };
 
   save();
+
   renderAll();
-  notice("Objetivo guardado.");
+
+  notice("Objetivo de ahorro guardado.");
+
+});
+
+$("deleteGoal").addEventListener("click", () => {
+
+  state.goal = {
+    name: "",
+    target: 0,
+    months: 0
+  };
+
+  // El dinero reservado sigue siendo del alumno.
+
+  save();
+
+  renderAll();
+
+  notice(
+    "Objetivo eliminado. El dinero de tu hucha se mantiene."
+  );
+
 });
 
 function transfer(action) {
-  if (
-    state.completed ||
-    ![3, 5].includes(state.phase)
-  ) {
-    return notice(
-      "La hucha no puede modificarse durante esta misión.",
-      true
-    );
-  }
-
-  if (!state.goal.target) {
-    return notice("Crea primero tu objetivo de ahorro.", true);
-  }
 
   const amount = parseAmount($("transferAmount").value);
 
   if (amount === null || amount <= 0) {
-    return notice("Introduce una cantidad positiva válida.", true);
+
+    return notice(
+      "Introduce una cantidad positiva válida.",
+      true
+    );
+
   }
 
   if (action === "reserve") {
-    if (amount > totals().available) {
-      return notice("No tienes saldo suficiente.", true);
-    }
+
+    // Se permite reservar más dinero del disponible.
 
     state.saved += amount;
-  } else {
-    if (amount > state.saved) {
-      return notice("No tienes esa cantidad en tu hucha.", true);
-    }
 
-    state.saved -= amount;
+    notice(
+      "Ahorro reservado. Comprueba cómo cambia tu saldo."
+    );
+
+  } else {
+
+    // La hucha representa dinero reservado,
+    // por lo que su valor mínimo es cero.
+
+    const released = Math.min(amount, state.saved);
+
+    state.saved -= released;
+
+    notice(
+      "Se han devuelto " + money(released) +
+      " al saldo disponible."
+    );
+
   }
 
   $("transferAmount").value = "";
 
   save();
+
   renderAll();
-  notice("Transferencia realizada correctamente.");
+
 }
 
 $("reserve").addEventListener("click", () => {
+
   transfer("reserve");
+
 });
 
 $("release").addEventListener("click", () => {
+
   transfer("release");
+
 });
 
+$("setSavings").addEventListener("click", () => {
+
+  const text = $("directSavings").value.trim();
+
+  const amount = text ? parseAmount(text) : 0;
+
+  if (amount === null || amount < 0) {
+
+    return notice(
+      "Introduce una cantidad de ahorro válida.",
+      true
+    );
+
+  }
+
+  state.saved = amount;
+
+  save();
+
+  renderAll();
+
+  notice("Hucha actualizada.");
+
+});
+
+
 // ==========================================
-// 5. VISUALIZACIÓN DEL PRESUPUESTO
+// 7. VISUALIZACIÓN DEL PRESUPUESTO
 // ==========================================
 
 function renderBudget() {
+
   const t = totals();
 
   $("income").textContent = money(t.income);
+
   $("expense").textContent = money(t.expense);
+
+  $("reserved").textContent = money(t.saved);
+
   $("available").textContent = money(t.available);
 
   $("available").style.color =
     t.available < 0 ? "#ffc1b8" : "#ffffff";
 
   if (!state.entries.length) {
+
     $("entries").innerHTML = `
+
       <p class="muted">
         Todavía no hay movimientos registrados.
-        Tu presupuesto comienza desde cero.
-      </p>`;
+        Tu presupuesto está a cero.
+      </p>
+
+    `;
+
   } else {
+
     $("entries").innerHTML = state.entries.map(entry => `
+
       <div class="entry">
+
         <div class="entry-info">
-          <strong>${escapeHtml(entry.description)}</strong>
-          <span class="muted small">
+
+          <strong>
+            ${escapeHtml(entry.description)}
+          </strong>
+
+          <span class="small muted">
             ${escapeHtml(entry.category)}
           </span>
+
         </div>
 
-        <span class="entry-amount
-          ${entry.type === "income" ? "positive" : "negative"}">
+        <div class="entry-amount
+          ${entry.type === "income"
+            ? "positive"
+            : "negative"}">
+
           ${entry.type === "income" ? "+" : "−"}
           ${money(entry.amount)}
-        </span>
 
-        ${canDelete(entry) ? `
-          <button class="delete"
-            data-delete="${escapeHtml(entry.id)}"
-            aria-label="Eliminar ${escapeHtml(entry.description)}">
-            ×
+        </div>
+
+        <div class="entry-actions">
+
+          <button class="btn ghost small-button"
+            data-edit="${escapeHtml(entry.id)}">
+
+            Editar
+
           </button>
-        ` : ""}
+
+          <button class="btn danger small-button"
+            data-delete="${escapeHtml(entry.id)}">
+
+            Eliminar
+
+          </button>
+
+        </div>
+
       </div>
+
     `).join("");
+
   }
 
-  const groups = {};
+  // Gráfico dinámico de gastos por categorías.
+
+  const groups = new Map();
 
   state.entries
     .filter(entry => entry.type === "expense")
     .forEach(entry => {
-      groups[entry.category] =
-        (groups[entry.category] || 0) + entry.amount;
+
+      groups.set(
+        entry.category,
+        (groups.get(entry.category) || 0) + entry.amount
+      );
+
     });
 
-  const grouped = Object.entries(groups)
+  const grouped = Array.from(groups.entries())
     .sort((a, b) => b[1] - a[1]);
 
-  if (!grouped.length) {
+  if (!grouped.length || !t.expense) {
+
     $("donut").style.background = "#e7ece2";
-    $("legend").innerHTML =
-      '<p class="muted small">Aún no tienes gastos.</p>';
+
+    $("legend").innerHTML = `
+      <p class="muted small">
+        Todavía no hay gastos.
+      </p>
+    `;
 
     $("donut").setAttribute(
-      "aria-label", "No hay gastos registrados"
+      "aria-label",
+      "No hay gastos registrados"
     );
+
   } else {
+
     let cursor = 0;
 
     const segments = grouped.map(([name, amount], index) => {
+
       const start = cursor;
+
       cursor += amount / t.expense * 100;
-      return `${COLORS[index % COLORS.length]} ${start}% ${cursor}%`;
+
+      const color = COLORS[index % COLORS.length];
+
+      return `${color} ${start}% ${cursor}%`;
+
     });
 
     $("donut").style.background =
       `conic-gradient(${segments.join(",")})`;
 
-    $("legend").innerHTML = grouped.map(([name, amount], index) => `
-      <div class="legend-item">
-        <span class="dot"
-          style="background:${COLORS[index % COLORS.length]}">
-        </span>
-        ${escapeHtml(name)}:
-        <strong>${money(amount)}</strong>
-      </div>
-    `).join("");
+    $("legend").innerHTML =
+      grouped.map(([name, amount], index) => `
+
+        <div class="legend-item">
+
+          <span class="dot"
+            style="background:${COLORS[index % COLORS.length]}">
+          </span>
+
+          ${escapeHtml(name)}:
+          <strong>${money(amount)}</strong>
+
+          <span class="muted">
+            (${(amount / t.expense * 100).toFixed(1)} %)
+          </span>
+
+        </div>
+
+      `).join("");
 
     $("donut").setAttribute(
+
       "aria-label",
+
       grouped.map(([name, amount]) =>
         name + ": " + money(amount)
       ).join(", ")
+
     );
+
   }
 
+  // Retroalimentación sin bloquear decisiones.
+
   if (t.available < 0) {
-    $("budgetInsight").textContent =
-      "Tu saldo disponible es negativo. Necesitas revisar tus decisiones.";
-  } else if (t.income === 0) {
-    $("budgetInsight").textContent =
-      "Comienza registrando tus ingresos en la primera misión.";
-  } else {
-    const percent = Math.round(t.expense / t.income * 100);
 
     $("budgetInsight").textContent =
-      `Has destinado el ${percent}% de tus ingresos a gastos. ` +
-      "Recuerda que disponer de un margen puede ayudarte ante un imprevisto.";
+
+      "Tu saldo disponible es negativo. " +
+      "Te faltan " + money(-t.available) +
+      " para cubrir tus gastos y el ahorro reservado. " +
+      "Piensa qué alternativas tienes.";
+
+  } else if (t.income === 0) {
+
+    $("budgetInsight").textContent =
+
+      "Todavía no has registrado ingresos. " +
+      "Puedes comenzar en cualquier momento.";
+
+  } else {
+
+    const percentage =
+      Math.round(t.expense / t.income * 100);
+
+    $("budgetInsight").textContent =
+
+      "Has destinado el " + percentage +
+      " % de tus ingresos a gastos. " +
+      "¿Consideras suficiente tu margen disponible?";
+
   }
 
   $("budgetSaved").textContent = money(state.saved);
@@ -1453,312 +2246,452 @@ function renderBudget() {
   $("budgetGoalName").textContent =
     state.goal.name || "Tu objetivo de ahorro";
 
-  const percent = state.goal.target
-    ? Math.min(100, state.saved / state.goal.target * 100)
+  const progress = state.goal.target > 0
+
+    ? Math.min(
+        100,
+        state.saved / state.goal.target * 100
+      )
+
     : 0;
 
-  $("budgetGoalBar").style.width = percent + "%";
+  $("budgetGoalBar").style.width = progress + "%";
 
-  $("budgetGoalText").textContent = state.goal.target
-    ? money(state.saved) + " de " + money(state.goal.target)
-    : "Todavía no has creado un objetivo.";
+  $("budgetGoalText").textContent =
+    state.goal.target > 0
+
+      ? money(state.saved) +
+        " de " +
+        money(state.goal.target)
+
+      : "Todavía no has establecido una cantidad objetivo.";
+
+  const savingRate = t.income > 0
+
+    ? ((t.net / t.income) * 100).toFixed(1) + " %"
+
+    : "—";
+
+  $("financialSummary").innerHTML = `
+
+    <table>
+
+      <tr>
+        <td>Ingresos menos gastos</td>
+        <td><strong>${money(t.net)}</strong></td>
+      </tr>
+
+      <tr>
+        <td>Dinero reservado</td>
+        <td>${money(t.saved)}</td>
+      </tr>
+
+      <tr>
+        <td>Saldo disponible</td>
+        <td>${money(t.available)}</td>
+      </tr>
+
+      <tr>
+        <td>Tasa de ahorro del mes</td>
+        <td>${savingRate}</td>
+      </tr>
+
+    </table>
+
+  `;
 
   $("liveFormula").textContent =
+
     money(t.income) + " − " +
+
     money(t.expense) + " − " +
+
     money(t.saved) + " = " +
+
     money(t.available);
+
 }
 
+
+// ==========================================
+// 8. VISUALIZACIÓN DEL AHORRO
+// ==========================================
+
 function renderGoal() {
+
   const goal = state.goal;
 
   $("goalName").value = goal.name || "";
 
-  $("goalTarget").value =
-    goal.target ? (goal.target / 100).toFixed(2) : "";
+  $("goalTarget").value = goal.target
+
+    ? (goal.target / 100).toFixed(2).replace(".", ",")
+
+    : "";
 
   $("goalMonths").value = goal.months || "";
 
   $("saved").textContent = money(state.saved);
 
-  const percent = goal.target
+  $("directSavings").value =
+    (state.saved / 100).toFixed(2).replace(".", ",");
+
+  const percent = goal.target > 0
+
     ? Math.min(100, state.saved / goal.target * 100)
+
     : 0;
 
   $("goalBar").style.width = percent + "%";
 
-  if (goal.target && goal.months) {
-    const monthly = Math.ceil(goal.target / goal.months);
+  if (goal.target > 0) {
+
+    const monthly = goal.months > 0
+
+      ? money(Math.ceil(goal.target / goal.months))
+
+      : "Plazo no establecido";
 
     $("goalDetails").innerHTML = `
-      <strong>${escapeHtml(goal.name)}</strong><br>
-      Objetivo: ${money(goal.target)}<br>
-      Plazo: ${goal.months} meses<br>
-      Ahorro mensual orientativo: ${money(monthly)}
+
+      <strong>
+        ${escapeHtml(goal.name || "Mi objetivo")}
+      </strong><br>
+
+      Cantidad objetivo: ${money(goal.target)}<br>
+
+      Plazo: ${goal.months || "Sin definir"} meses<br>
+
+      Ahorro mensual orientativo: ${monthly}
+
     `;
 
     $("goalRemaining").textContent =
-      "Te faltan " +
-      money(Math.max(0, goal.target - state.saved)) +
-      " para alcanzar tu objetivo.";
+
+      state.saved >= goal.target
+
+        ? "Has alcanzado tu objetivo de ahorro."
+
+        : "Te faltan " +
+          money(goal.target - state.saved) +
+          " para alcanzar tu objetivo.";
+
   } else {
+
     $("goalDetails").textContent =
-      "Todavía no has creado un objetivo.";
+      "Todavía no has establecido una cantidad objetivo.";
 
     $("goalRemaining").textContent =
-      "El dinero reservado aparecerá aquí.";
+      "Puedes reservar dinero incluso sin tener un objetivo definido.";
+
   }
 
-  $("goalForm").querySelectorAll("input, button")
-    .forEach(element => {
-      element.disabled =
-        state.phase !== 3 || state.completed;
-    });
+  const t = totals();
 
-  const transferAllowed =
-    [3, 5].includes(state.phase) &&
-    !state.completed;
+  $("savingInsight").textContent =
 
-  $("reserve").disabled = !transferAllowed;
-  $("release").disabled = !transferAllowed;
-  $("transferAmount").disabled = !transferAllowed;
+    t.available < 0
+
+      ? "Tu planificación genera un saldo negativo de " +
+        money(-t.available) +
+        ". Puedes mantenerla o modificarla para explorar sus consecuencias."
+
+      : "Después de reservar tus ahorros te quedan " +
+        money(t.available) +
+        " disponibles para otros usos.";
+
 }
 
-function renderBanner() {
-  $("missionBanner").hidden =
-    !state.started || state.completed;
-
-  if (state.started && !state.completed) {
-    $("currentMission").textContent =
-      `Misión ${state.phase + 1} de 7 · ${TITLES[state.phase]}`;
-  }
-
-  $("start").textContent = state.started
-    ? "Continuar situación de aprendizaje"
-    : "Comenzar situación de aprendizaje";
-
-  const adding = !state.completed &&
-    state.started && state.phase <= 3;
-
-  $("entryForm").querySelectorAll("input, select, button")
-    .forEach(element => {
-      element.disabled = !adding;
-    });
-}
-
-function renderAll() {
-  renderBudget();
-  renderGoal();
-  renderBanner();
-
-  if (activeTab === "missions") {
-    renderMission();
-  }
-}
 
 // ==========================================
-// 6. SISTEMA DE MISIONES
+// 9. PREGUNTAS Y MISIONES
 // ==========================================
 
-function table(rows, type, showChecks = true) {
+function instructionsTable(rows) {
+
   return `
+
     <div class="table-wrap">
+
       <table>
+
         <thead>
+
           <tr>
             <th>Concepto</th>
-            <th>Categoría</th>
+            <th>Categoría orientativa</th>
             <th>Importe</th>
-            ${showChecks ? "<th>Registro</th>" : ""}
           </tr>
+
         </thead>
+
         <tbody>
+
           ${rows.map(row => `
+
             <tr>
               <td>${escapeHtml(row[0])}</td>
-              <td>${escapeHtml(row[2])}</td>
-              <td>${money(row[1] * 100)}</td>
-              ${showChecks ? `
-                <td class="${hasRow(row, type) ? "positive" : "muted"}">
-                  ${hasRow(row, type) ? "Registrado" : "Pendiente"}
-                </td>
-              ` : ""}
+              <td>${escapeHtml(row[1])}</td>
+              <td>${money(row[2] * 100)}</td>
             </tr>
+
           `).join("")}
+
         </tbody>
+
       </table>
+
     </div>
+
   `;
+
 }
 
-function question(id, numeric = false) {
+function question(id, expected = null) {
+
   const value = escapeHtml(state.answers[id] || "");
 
-  return `
-    <div class="question">
-      <label for="${id}">
-        ${Number(id.slice(1))}.
-        ${escapeHtml(QUESTION_TEXT[id])}
-      </label>
+  const number = Number(id.slice(1));
 
-      ${numeric ? `
+  if (expected !== null) {
+
+    return `
+
+      <div class="question">
+
+        <label for="${id}">
+          ${number}. ${escapeHtml(QUESTIONS[id])}
+        </label>
+
         <input id="${id}"
           data-answer="${id}"
           inputmode="decimal"
           value="${value}"
-          placeholder="Escribe el importe en euros">
-      ` : `
-        <textarea id="${id}"
-          data-answer="${id}"
-          placeholder="Justifica tu respuesta...">${value}</textarea>
-      `}
+          placeholder="Importe en euros">
+
+        <div class="actions">
+
+          <button class="btn ghost small-button"
+            data-check="${id}"
+            data-expected="${expected}">
+
+            Comprobar respuesta
+
+          </button>
+
+        </div>
+
+        <div id="feedback-${id}"
+          class="answer-feedback"
+          role="status">
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+  return `
+
+    <div class="question">
+
+      <label for="${id}">
+        ${number}. ${escapeHtml(QUESTIONS[id])}
+      </label>
+
+      <textarea id="${id}"
+        data-answer="${id}"
+        placeholder="Escribe tu respuesta...">${value}</textarea>
+
     </div>
+
   `;
+
 }
 
-function answered(...ids) {
-  return ids.every(id =>
-    String(state.answers[id] || "").trim().length > 0
-  );
-}
+function setPhase(phase) {
 
-function checkNumber(id, expected) {
-  state.attempts[id] = (state.attempts[id] || 0) + 1;
+  // No hay requisitos para avanzar o retroceder.
+
+  state.phase = Math.max(0, Math.min(7, phase));
+
+  if (!state.visited.includes(state.phase)) {
+
+    state.visited.push(state.phase);
+
+  }
+
+  // Guardar una copia antes de revelar el imprevisto.
+
+  if (state.phase === 4 && !state.eventRevealed) {
+
+    state.initial = snapshot();
+
+    state.eventRevealed = true;
+
+  }
+
+  if (state.phase === 7) {
+
+    state.completed = true;
+
+  }
+
   save();
 
-  return parseAmount(state.answers[id] || "") === expected;
-}
+  renderAll();
 
-function feedback(message) {
-  const element = $("feedback");
+  go("missions");
 
-  if (element) {
-    element.textContent = message;
-    element.className = "negative";
-  }
 }
 
 function renderMission() {
+
   const container = $("missionContent");
 
-  if (!state.started) {
-    container.innerHTML = `
-      <article class="card">
-        <h2>Antes de empezar</h2>
-        <p>Lee el contexto inicial de la actividad.</p>
-        <button class="btn" data-go="context">
-          Leer contexto
-        </button>
-      </article>`;
-    return;
-  }
-
-  if (state.completed) {
-    renderCompleted();
-    return;
-  }
-
   const p = state.phase;
+
   const t = totals();
+
+  if (p === 7) {
+
+    renderFinal();
+
+    return;
+
+  }
+
   let content = "";
 
-  // MISIÓN 1
+  // MISIÓN 1: INGRESOS
 
   if (p === 0) {
+
     content = `
+
       <p>
-        Has conseguido tu primer trabajo. Este mes recibirás
-        los siguientes ingresos.
+        Has conseguido tu primer trabajo.
+        Este mes tienes previstos los siguientes ingresos.
       </p>
 
-      ${table(INCOMES, "income")}
+      ${instructionsTable(INCOMES)}
 
-      <div class="tip">
-        Registra ambos ingresos en la pestaña Mi presupuesto.
-        Escribe los conceptos, cantidades y categorías de la tabla.
-        No se añadirán automáticamente.
-      </div>
+      <p>
+        Registra ambos movimientos en Mi presupuesto.
+        Puedes utilizar los conceptos y categorías
+        que consideres adecuados.
+      </p>
 
       <button class="btn light" data-go="budget">
         Ir al presupuesto
       </button>
 
-      ${question("q1", true)}
+      ${question("q1", 120000)}
+
       ${question("q2")}
+
     `;
+
   }
 
-  // MISIÓN 2
+  // MISIÓN 2: GASTOS
 
   if (p === 1) {
+
     content = `
+
       <p>
         Vivir de manera independiente implica atender
-        diferentes gastos. Registra los siguientes movimientos.
+        una serie de gastos. Estos son los previstos
+        para tu primer mes.
       </p>
 
-      ${table(BASIC, "expense")}
+      ${instructionsTable(BASIC)}
+
+      <p>
+        Registra los gastos y observa cómo cambia
+        tu saldo disponible.
+      </p>
 
       <button class="btn light" data-go="budget">
         Registrar gastos
       </button>
 
-      ${question("q3", true)}
-      ${question("q4", true)}
+      ${question("q3", 77000)}
+
+      ${question("q4", 43000)}
+
       ${question("q5")}
+
       ${question("q6")}
+
     `;
+
   }
 
-  // MISIÓN 3
+  // MISIÓN 3: ELECCIÓN
 
   if (p === 2) {
+
     content = `
+
       <p>
-        Después de atender tus gastos previstos,
+        Una vez organizados los gastos iniciales,
         aparecen diferentes posibilidades de consumo.
-        No estás obligado a elegir ninguna, pero tampoco
-        necesitas renunciar a todo.
       </p>
 
-      ${table(OPTIONS, "expense")}
+      ${instructionsTable(OPTIONS)}
+
+      <p>
+        Puedes elegir las compras y actividades que quieras.
+        También puedes decidir no realizar ninguna.
+      </p>
+
+      <p>
+        Considera que tienes un objetivo de ahorro
+        y que tu dinero es limitado.
+      </p>
 
       <div class="tip">
-        Recuerda que deseas comprar un ordenador de 600 euros
-        dentro de seis meses. Deberás reservar al menos
-        100 euros este mes.
-      </div>
 
-      <p>
         Saldo disponible actual:
+
         <strong>${money(t.available)}</strong>
-      </p>
+
+      </div>
 
       <button class="btn light" data-go="budget">
         Registrar mis compras
       </button>
 
       ${question("q7")}
+
       ${question("q8")}
+
     `;
+
   }
 
-  // MISIÓN 4
+  // MISIÓN 4: AHORRO
 
   if (p === 3) {
+
     content = `
+
       <p>
-        Quieres comprar un ordenador que cuesta 600 euros
-        dentro de seis meses. Actualmente partes de cero.
+        Quieres comprar un ordenador de 600 euros
+        dentro de seis meses.
+        Imagina que partes de cero.
       </p>
 
-      ${question("q9", true)}
+      ${question("q9", 10000)}
 
       <p>
-        Crea un objetivo llamado <strong>Ordenador</strong>,
-        con un importe de 600 euros y un plazo de seis meses.
-        Después, reserva el ahorro de este mes.
+        Utiliza la pestaña Objetivos de ahorro.
+        Configura el objetivo del ordenador y reserva
+        la cantidad de dinero que consideres adecuada
+        para este mes.
       </p>
 
       <button class="btn light" data-go="goals">
@@ -1766,29 +2699,54 @@ function renderMission() {
       </button>
 
       <div class="tip">
-        Ahorro reservado: <strong>${money(t.saved)}</strong><br>
-        Saldo disponible: <strong>${money(t.available)}</strong>
+
+        Ahorro reservado:
+        <strong>${money(t.saved)}</strong><br>
+
+        Saldo disponible:
+        <strong>${money(t.available)}</strong>
+
       </div>
 
       ${question("q10")}
+
       ${question("q11")}
 
-      <p class="small muted">
-        Cuando confirmes esta misión se guardará una copia
-        de tu presupuesto inicial.
+      <p class="muted small">
+        Al pasar por primera vez a la siguiente misión
+        se guardará una copia de tu presupuesto.
       </p>
+
     `;
+
   }
 
-  // MISIÓN 5: IMPREVISTO
+  // MISIÓN 5: ACONTECIMIENTO INESPERADO
 
   if (p === 4) {
-    const previous = state.initial.totals.available;
+
+    if (!state.initial) {
+
+      state.initial = snapshot();
+
+      state.eventRevealed = true;
+
+      save();
+
+    }
+
+    const before = state.initial.totals.available;
+
+    const eventRegistered = state.entries.some(
+      entry => entry.id === "mobile-event"
+    );
 
     content = `
+
       <div class="event">
-        <div class="eyebrow" style="color:#ae453d">
-          Acontecimiento desbloqueado
+
+        <div class="eyebrow negative">
+          Acontecimiento inesperado
         </div>
 
         <h2 style="margin-top:12px">
@@ -1796,587 +2754,836 @@ function renderMission() {
         </h2>
 
         <p>
-          Necesitas el teléfono para comunicarte con tu empresa
-          y realizar determinadas gestiones.
+          Lo necesitas para comunicarte con tu empresa
+          y realizar diferentes gestiones.
           La reparación no puede esperar.
         </p>
 
         <div class="amount negative">180,00 €</div>
-        <p class="small">Nuevo gasto necesario</p>
+
+        <p>Coste de la reparación</p>
+
       </div>
 
-      <p>
-        Saldo disponible antes del imprevisto:
-        <strong>${money(previous)}</strong>
-      </p>
+      <div class="tip">
 
-      ${question("q12", true)}
+        Saldo antes de conocer el imprevisto:
+
+        <strong>${money(before)}</strong>
+
+      </div>
+
+      ${question("q12", before - 18000)}
+
       ${question("q13")}
 
-      ${state.eventApplied ? `
-        <div class="tip">
-          Reparación registrada.<br>
-          Nuevo saldo:
-          <strong>${money(t.available)}</strong>
-        </div>
-      ` : `
-        <button id="applyEvent" class="btn">
-          Registrar reparación del móvil
-        </button>
-      `}
+      <p>
+        Registra la reparación como un gasto en tu presupuesto.
+        Puedes hacerlo manualmente o utilizar este botón.
+      </p>
+
+      <button class="btn light" data-go="budget">
+        Registrar manualmente
+      </button>
+
+      <button id="applyEvent" class="btn ghost">
+
+        ${eventRegistered
+          ? "Restablecer gasto de reparación"
+          : "Añadir reparación al presupuesto"}
+
+      </button>
+
+      <div class="tip">
+
+        Saldo disponible actual:
+
+        <strong>${money(t.available)}</strong>
+
+      </div>
+
     `;
+
   }
 
-  // MISIÓN 6
+  // MISIÓN 6: REORGANIZACIÓN
 
   if (p === 5) {
+
     content = `
+
       <p>
-        El imprevisto ha alterado tu planificación.
-        Tu siguiente objetivo consiste en recuperar
-        o mantener un saldo disponible no negativo.
+        Tu planificación inicial puede haberse visto
+        alterada por el imprevisto.
       </p>
 
       <div class="grid">
+
         <div class="tip">
-          Saldo disponible<br>
-          <strong class="${t.available < 0 ? "negative" : "positive"}"
-            style="font-size:25px">
+
+          Saldo disponible
+
+          <div class="amount
+            ${t.available < 0 ? "negative" : "positive"}">
+
             ${money(t.available)}
-          </strong>
+
+          </div>
+
         </div>
 
         <div class="tip">
-          Ahorro reservado<br>
-          <strong style="font-size:25px">${money(t.saved)}</strong>
+
+          Ahorro reservado
+
+          <div class="amount">
+
+            ${money(t.saved)}
+
+          </div>
+
         </div>
+
       </div>
 
-      <p>Puedes adoptar las siguientes decisiones:</p>
-
-      <ul style="line-height:1.9">
-        <li>Cancelar compras previstas que aún no has realizado.</li>
-        <li>Devolver parte del ahorro reservado al saldo.</li>
-        <li>Combinar ambas alternativas.</li>
-      </ul>
+      <p>
+        Revisa tus ingresos, gastos y ahorro.
+        Decide qué cambios necesitas realizar.
+      </p>
 
       <p>
-        No puedes eliminar los gastos básicos, borrar la
-        reparación ni inventar nuevos ingresos.
+        Puedes cancelar compras que todavía no hayas
+        realizado, utilizar parte del ahorro reservado,
+        explorar nuevas fuentes de ingresos o combinar
+        distintas alternativas.
+      </p>
+
+      <p>
+        Intenta que tus decisiones sean realistas.
+        Eliminar un gasto necesario del presupuesto
+        no significa que la obligación desaparezca.
       </p>
 
       <div class="actions">
+
         <button class="btn light" data-go="budget">
-          Revisar mis gastos
+          Revisar mi presupuesto
         </button>
+
         <button class="btn ghost" data-go="goals">
           Revisar mi ahorro
         </button>
+
       </div>
 
       ${question("q14")}
+
       ${question("q15")}
+
     `;
+
   }
 
-  // MISIÓN 7
+  // MISIÓN 7: REFLEXIÓN
 
   if (p === 6) {
+
     content = `
+
       <p>
-        Has gestionado tu dinero durante un mes.
-        Ahora debes reflexionar sobre las consecuencias
-        de tus decisiones.
+        Has tenido la oportunidad de gestionar tu dinero
+        y observar las consecuencias de distintas decisiones.
       </p>
 
-      ${comparisonTable(state.initial.totals, totals())}
+      ${state.initial
+        ? comparisonTable(state.initial.totals, t)
+        : '<p class="muted">Todavía no se ha guardado un presupuesto anterior al imprevisto.</p>'}
 
       ${question("q16")}
+
       ${question("q17")}
+
       ${question("q18")}
+
       ${question("q19")}
+
     `;
+
   }
 
   container.innerHTML = `
+
     <article class="card">
+
       <div class="row">
-        <div class="eyebrow">Misión ${p + 1} de 7</div>
+
+        <div class="eyebrow">
+          Misión ${p + 1} de 7
+        </div>
+
         <span class="small muted">
-          ${p} misiones completadas
+          Itinerario de aprendizaje libre
         </span>
+
       </div>
 
-      <div class="progress" aria-label="Progreso de la actividad">
+      <div class="progress">
+
         ${TITLES.map((title, index) => `
+
           <span class="${
-            index < p ? "done" : index === p ? "current" : ""
+            index === p
+              ? "current"
+              : state.visited.includes(index)
+                ? "visited"
+                : ""
           }"></span>
+
         `).join("")}
+
       </div>
 
-      <h2 style="font-size:27px">${TITLES[p]}</h2>
+      <h2 style="font-size:28px">
+        ${TITLES[p]}
+      </h2>
 
       ${content}
 
-      <div id="feedback" role="status" aria-live="polite"></div>
-
       <div class="actions">
+
+        ${p > 0
+
+          ? `<button id="previousMission" class="btn ghost">
+               Misión anterior
+             </button>`
+
+          : ""
+
+        }
+
         <button id="nextMission" class="btn light">
-          ${p === 6 ? "Finalizar actividad" : "Comprobar y continuar"}
+
+          ${p === 6
+            ? "Finalizar y ver resultados"
+            : "Continuar a la siguiente misión"}
+
         </button>
+
       </div>
+
+      <p class="muted small">
+        Puedes continuar aunque tengas respuestas pendientes.
+        También puedes volver atrás y modificarlas.
+      </p>
+
     </article>
+
   `;
+
+  // Las respuestas se guardan automáticamente.
 
   container.querySelectorAll("[data-answer]")
     .forEach(input => {
+
       input.addEventListener("input", () => {
-        state.answers[input.dataset.answer] = input.value;
+
+        state.answers[input.dataset.answer] =
+          input.value;
+
         save();
+
+        const result = $("feedback-" + input.dataset.answer);
+
+        if (result) {
+          result.textContent = "";
+        }
+
       });
+
     });
 
-  $("nextMission").addEventListener("click", nextMission);
+  // Corrección voluntaria, sin bloquear el avance.
 
-  if ($("applyEvent")) {
-    $("applyEvent").addEventListener("click", applyEvent);
-  }
-}
+  container.querySelectorAll("[data-check]")
+    .forEach(button => {
 
-// ==========================================
-// 7. VALIDACIÓN Y DESBLOQUEO
-// ==========================================
+      button.addEventListener("click", () => {
 
-function nextMission() {
-  const p = state.phase;
-  const t = totals();
+        const id = button.dataset.check;
 
-  if (p === 0) {
-    if (
-      !INCOMES.every(row => hasRow(row, "income")) ||
-      t.income !== 120000 ||
-      t.expense !== 0
-    ) {
-      return feedback(
-        "Registra correctamente los dos ingresos indicados."
-      );
-    }
+        const expected = Number(button.dataset.expected);
 
-    if (!checkNumber("q1", 120000)) {
-      return feedback("Revisa la suma de los dos ingresos.");
-    }
+        const actual = parseAmount(
+          state.answers[id] || ""
+        );
 
-    if (!answered("q2")) {
-      return feedback("Explica qué ingreso es más previsible.");
-    }
-  }
+        const feedback = $("feedback-" + id);
 
-  if (p === 1) {
-    if (
-      !BASIC.every(row => hasRow(row, "expense")) ||
-      t.expense !== 77000
-    ) {
-      return feedback(
-        "Todavía falta algún gasto o algún dato no es correcto."
-      );
-    }
+        if (actual === null) {
 
-    if (!checkNumber("q3", 77000)) {
-      return feedback("Revisa la suma de los ocho gastos.");
-    }
+          feedback.className =
+            "answer-feedback muted";
 
-    if (!checkNumber("q4", 43000)) {
-      return feedback(
-        "Resta los gastos a los ingresos para calcular el saldo."
-      );
-    }
+          feedback.textContent =
+            "Introduce un importe para comprobarlo.";
 
-    if (!answered("q5", "q6")) {
-      return feedback("Completa las preguntas sobre los gastos.");
-    }
-  }
+        } else if (actual === expected) {
 
-  if (p === 2) {
-    if (t.available < 10000) {
-      return feedback(
-        "Debes dejar disponibles al menos 100 euros para tu objetivo. " +
-        "Revisa las compras que has elegido."
-      );
-    }
+          feedback.className =
+            "answer-feedback positive";
 
-    if (!answered("q7", "q8")) {
-      return feedback("Justifica tus elecciones y renuncias.");
-    }
-  }
+          feedback.textContent =
+            "Respuesta correcta.";
 
-  if (p === 3) {
-    if (!checkNumber("q9", 10000)) {
-      return feedback(
-        "Divide el precio del ordenador entre los meses disponibles."
-      );
-    }
+        } else {
 
-    if (
-      normalize(state.goal.name) !== "ordenador" ||
-      state.goal.target !== 60000 ||
-      state.goal.months !== 6
-    ) {
-      return feedback(
-        "Configura correctamente el objetivo: Ordenador, 600 euros, seis meses."
-      );
-    }
+          feedback.className =
+            "answer-feedback negative";
 
-    if (state.saved < 10000) {
-      return feedback(
-        "Debes reservar al menos 100 euros en tu hucha."
-      );
-    }
+          feedback.textContent =
+            "Revisa el cálculo. Puedes volver a intentarlo o continuar.";
 
-    if (t.available < 0) {
-      return feedback("Tu presupuesto inicial no puede tener déficit.");
-    }
+        }
 
-    if (!answered("q10", "q11")) {
-      return feedback("Completa las reflexiones sobre el ahorro.");
-    }
+      });
 
-    state.initial = snapshot();
-  }
+    });
 
-  if (p === 4) {
-    if (!state.eventApplied) {
-      return feedback(
-        "Responde las preguntas y registra la reparación."
-      );
-    }
+  $("nextMission").addEventListener("click", () => {
 
-    const expected =
-      state.initial.totals.available - 18000;
+    setPhase(p + 1);
 
-    if (!checkNumber("q12", expected)) {
-      return feedback("Revisa el cálculo del saldo tras la reparación.");
-    }
-
-    if (!answered("q13")) {
-      return feedback("Justifica cómo puedes afrontar el imprevisto.");
-    }
-  }
-
-  if (p === 5) {
-    if (t.available < 0) {
-      return feedback(
-        "Todavía tienes un saldo negativo. Revisa tus gastos o tu ahorro."
-      );
-    }
-
-    if (!answered("q14", "q15")) {
-      return feedback("Explica los cambios realizados y sus consecuencias.");
-    }
-  }
-
-  if (p === 6) {
-    if (!answered("q16", "q17", "q18", "q19")) {
-      return feedback("Completa las cuatro reflexiones finales.");
-    }
-
-    state.final = snapshot();
-    state.completed = true;
-    state.phase = 7;
-
-    save();
-    renderAll();
-    notice("Has completado toda la situación de aprendizaje.");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return;
-  }
-
-  state.phase++;
-
-  save();
-  notice("Misión completada. Has desbloqueado la siguiente.");
-  renderAll();
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function applyEvent() {
-  if (state.phase !== 4 || state.eventApplied) return;
-
-  const expected =
-    state.initial.totals.available - 18000;
-
-  if (!checkNumber("q12", expected)) {
-    return feedback(
-      "Resta los 180 euros de la reparación al saldo disponible anterior. " +
-      "Recuerda que el resultado puede ser negativo."
-    );
-  }
-
-  if (!answered("q13")) {
-    return feedback(
-      "Explica primero si puedes afrontar la reparación sin utilizar tus ahorros."
-    );
-  }
-
-  state.entries.push({
-    id: "event-mobile",
-    description: "Reparación del móvil",
-    type: "expense",
-    amount: 18000,
-    category: "Imprevistos"
   });
 
-  state.eventApplied = true;
+  if ($("previousMission")) {
 
-  save();
-  renderAll();
-  notice("Reparación registrada en tu presupuesto.");
+    $("previousMission").addEventListener("click", () => {
+
+      setPhase(p - 1);
+
+    });
+
+  }
+
+  if ($("applyEvent")) {
+
+    $("applyEvent").addEventListener("click", () => {
+
+      const existing = state.entries.find(
+        entry => entry.id === "mobile-event"
+      );
+
+      const repair = {
+
+        id: "mobile-event",
+
+        type: "expense",
+
+        description: "Reparación del móvil",
+
+        amount: 18000,
+
+        category: "Imprevistos"
+
+      };
+
+      if (existing) {
+
+        Object.assign(existing, repair);
+
+      } else {
+
+        state.entries.push(repair);
+
+      }
+
+      save();
+
+      renderAll();
+
+      notice("Reparación registrada en tu presupuesto.");
+
+    });
+
+  }
+
 }
 
+
 // ==========================================
-// 8. INFORME FINAL
+// 10. RESULTADOS FINALES
 // ==========================================
 
 function comparisonTable(before, after) {
+
   return `
+
     <div class="table-wrap">
+
       <table>
+
         <thead>
+
           <tr>
+
             <th>Concepto</th>
+
             <th>Antes del imprevisto</th>
-            <th>Presupuesto final</th>
+
+            <th>Situación actual</th>
+
           </tr>
+
         </thead>
+
         <tbody>
+
           ${[
+
             ["Ingresos", "income"],
+
             ["Gastos", "expense"],
+
             ["Ahorro reservado", "saved"],
+
             ["Saldo disponible", "available"]
+
           ].map(([label, key]) => `
+
             <tr>
+
               <td>${label}</td>
+
               <td>${money(before[key])}</td>
+
               <td>${money(after[key])}</td>
+
             </tr>
+
           `).join("")}
+
         </tbody>
+
       </table>
+
     </div>
+
   `;
+
 }
 
-function renderCompleted() {
-  const before = state.initial.totals;
-  const after = state.final.totals;
+function renderFinal() {
 
-  const cancelled = state.initial.entries.filter(entry =>
-    entry.type === "expense" &&
-    !state.final.entries.some(e => e.id === entry.id)
-  );
+  const current = totals();
+
+  const answeredCount = Object.keys(QUESTIONS)
+    .filter(id =>
+      String(state.answers[id] || "").trim() !== ""
+    ).length;
 
   $("missionContent").innerHTML = `
-    <article class="card">
-      <div class="eyebrow">7 de 7 misiones completadas</div>
 
-      <h1>Reto superado</h1>
+    <article class="card">
+
+      <div class="eyebrow">
+        Final de la situación de aprendizaje
+      </div>
+
+      <h1>Tu mes en cifras</h1>
 
       <p>
-        Has gestionado tus ingresos, organizado tus gastos,
-        establecido un objetivo de ahorro y afrontado un imprevisto.
+        Revisa el resultado de tus decisiones.
+        Puedes volver a cualquiera de las actividades
+        anteriores y seguir modificando tu presupuesto.
       </p>
 
-      ${comparisonTable(before, after)}
+      ${state.initial
 
-      <div class="tip">
-        <strong>Tus decisiones después del imprevisto</strong><br>
-        Gastos cancelados: ${
-          cancelled.length
-            ? cancelled.map(e => escapeHtml(e.description)).join(", ")
-            : "Ninguno"
-        }<br>
-        Variación del ahorro:
-        ${money(after.saved - before.saved)}
-      </div>
+        ? comparisonTable(state.initial.totals, current)
+
+        : `
+
+          <div class="tip">
+
+            Ingresos: ${money(current.income)}<br>
+
+            Gastos: ${money(current.expense)}<br>
+
+            Ahorro reservado: ${money(current.saved)}<br>
+
+            Saldo disponible: ${money(current.available)}
+
+          </div>
+
+        `
+
+      }
 
       <h3>Tu objetivo de ahorro</h3>
 
       <p>
-        Has reservado ${money(after.saved)}
-        de los 600 euros que necesitas para comprar el ordenador.
+        Objetivo:
+        ${escapeHtml(state.goal.name || "Sin definir")}
       </p>
 
-      <div class="bar">
-        <i style="width:${Math.min(100, after.saved / 60000 * 100)}%"></i>
-      </div>
+      <p>
+        Has reservado ${money(current.saved)}.
+
+        ${state.goal.target
+          ? "Tu objetivo es alcanzar " +
+            money(state.goal.target) + "."
+          : ""}
+
+      </p>
 
       <div class="tip">
-        Un buen presupuesto no solo debe funcionar cuando todo
-        sale según lo previsto. También debe ayudarnos a
-        reaccionar cuando cambian las circunstancias.
+
+        Has respondido ${answeredCount}
+        de las ${Object.keys(QUESTIONS).length} preguntas.
+
+        ${answeredCount < Object.keys(QUESTIONS).length
+
+          ? "Puedes entregar el informe así o completar las preguntas pendientes."
+
+          : "Todas las preguntas tienen una respuesta registrada."
+
+        }
+
       </div>
 
+      <h3>¿Qué has aprendido?</h3>
+
       <p>
-        Descarga tu informe y entrégalo a tu profesor.
-        Incluye tus presupuestos y todas tus respuestas.
+        Un presupuesto no solo debe funcionar cuando todo
+        sale según lo previsto. También debe ayudarnos
+        a reaccionar cuando las circunstancias cambian.
       </p>
 
       <div class="actions">
-        <button id="downloadReport" class="btn light">
-          Descargar informe final
+
+        <button id="downloadFinal" class="btn light">
+          Descargar informe
         </button>
-        <button id="viewAnswers" class="btn ghost">
+
+        <button id="reviewAnswers" class="btn ghost">
           Ver mis respuestas
         </button>
+
+        <button id="backMissions" class="btn ghost">
+          Volver a la última misión
+        </button>
+
+        <button id="firstMission" class="btn ghost">
+          Volver a la primera misión
+        </button>
+
       </div>
 
-      <div id="answerReview" hidden></div>
+      <div id="reviewPanel" hidden></div>
+
     </article>
+
   `;
 
-  $("downloadReport").addEventListener("click", downloadReport);
+  $("downloadFinal").addEventListener(
+    "click",
+    downloadReport
+  );
 
-  $("viewAnswers").addEventListener("click", () => {
-    const review = $("answerReview");
+  $("backMissions").addEventListener("click", () => {
 
-    review.hidden = !review.hidden;
+    setPhase(6);
 
-    $("viewAnswers").textContent = review.hidden
+  });
+
+  $("firstMission").addEventListener("click", () => {
+
+    setPhase(0);
+
+  });
+
+  $("reviewAnswers").addEventListener("click", () => {
+
+    const panel = $("reviewPanel");
+
+    panel.hidden = !panel.hidden;
+
+    $("reviewAnswers").textContent = panel.hidden
+
       ? "Ver mis respuestas"
+
       : "Ocultar mis respuestas";
 
-    review.innerHTML = Object.entries(QUESTION_TEXT)
-      .map(([id, question]) => `
+    panel.innerHTML = Object.entries(QUESTIONS)
+      .map(([id, text]) => `
+
         <div class="question">
-          <strong>${Number(id.slice(1))}. ${escapeHtml(question)}</strong>
+
+          <strong>
+            ${Number(id.slice(1))}.
+            ${escapeHtml(text)}
+          </strong>
+
           <p style="white-space:pre-wrap">
-            ${escapeHtml(state.answers[id] || "")}
+
+            ${escapeHtml(
+              state.answers[id] || "Sin responder"
+            )}
+
           </p>
+
         </div>
+
       `).join("");
+
   });
+
 }
 
+
+// ==========================================
+// 11. INFORME DESCARGABLE
+// ==========================================
+
 function reportBudget(title, data) {
+
+  const t = data.totals;
+
   return [
+
     title,
+
     "",
+
     ...data.entries.map(entry =>
+
       (entry.type === "income" ? "+ " : "- ") +
+
       entry.description + " | " +
+
       entry.category + " | " +
+
       money(entry.amount)
+
     ),
+
     "",
-    "Ingresos: " + money(data.totals.income),
-    "Gastos: " + money(data.totals.expense),
-    "Ahorro reservado: " + money(data.totals.saved),
-    "Saldo disponible: " + money(data.totals.available),
+
+    "Ingresos: " + money(t.income),
+
+    "Gastos: " + money(t.expense),
+
+    "Ahorro reservado: " + money(t.saved),
+
+    "Saldo disponible: " + money(t.available),
+
     ""
+
   ].join("\n");
+
 }
 
 function downloadReport() {
-  if (!state.completed) return;
 
-  const cancelled = state.initial.entries.filter(entry =>
-    entry.type === "expense" &&
-    !state.final.entries.some(e => e.id === entry.id)
-  );
+  const current = snapshot();
 
   const report = [
+
     "ECONOMÍA Y EMPRENDIMIENTO · 4.º ESO",
+
     "MI PRIMER MES DE INDEPENDENCIA",
+
     "",
-    "Nombre del alumno: __________________________",
+
+    "Nombre y apellidos: _________________________",
+
     "",
+
     "Fecha: " + new Date().toLocaleDateString("es-ES"),
-    "Actividad: 7 de 7 misiones completadas",
+
+    "Misiones visitadas: " +
+      state.visited.filter(p => p < 7).length + " de 7",
+
     "",
-    "========================================",
-    reportBudget("PRESUPUESTO INICIAL", state.initial),
-    "========================================",
-    "IMPREVISTO",
-    "Reparación del móvil: 180,00 euros.",
+
+    "==========================================",
+
+    state.initial
+
+      ? reportBudget(
+          "PRESUPUESTO ANTES DEL IMPREVISTO",
+          state.initial
+        )
+
+      : "No se ha guardado todavía el presupuesto anterior al imprevisto.",
+
     "",
-    reportBudget("PRESUPUESTO FINAL", state.final),
-    "========================================",
+
+    state.eventRevealed
+
+      ? "ACONTECIMIENTO: Reparación del móvil (180 euros)."
+
+      : "Acontecimiento todavía no revelado.",
+
     "",
-    "Gastos cancelados:",
-    ...cancelled.map(entry =>
-      entry.description + ": " + money(entry.amount)
-    ),
-    cancelled.length ? "" : "Ninguno.",
+
+    "==========================================",
+
+    reportBudget("PRESUPUESTO ACTUAL", current),
+
+    "==========================================",
+
     "",
+
     "OBJETIVO DE AHORRO",
-    "Ordenador de 600 euros en seis meses.",
-    "Ahorro final: " + money(state.final.saved),
+
+    "Nombre: " + (state.goal.name || "Sin definir"),
+
+    "Cantidad objetivo: " + money(state.goal.target),
+
+    "Plazo: " + state.goal.months + " meses",
+
+    "Dinero reservado: " + money(state.saved),
+
     "",
+
+    "==========================================",
+
     "RESPUESTAS DEL ALUMNADO",
+
     "",
-    ...Object.entries(QUESTION_TEXT).map(([id, question]) =>
-      Number(id.slice(1)) + ". " + question + "\n" +
-      (state.answers[id] || "") + "\n"
-    ),
+
+    ...Object.entries(QUESTIONS)
+
+      .filter(([id]) =>
+        state.eventRevealed ||
+        !["q12", "q13"].includes(id)
+      )
+
+      .map(([id, question]) =>
+
+        Number(id.slice(1)) + ". " + question + "\n" +
+
+        (state.answers[id] || "Sin responder") + "\n"
+
+      ),
+
     "",
-    "RESULTADOS DE LA ACTIVIDAD",
-    "Preguntas numéricas: completadas con retroalimentación.",
-    "Preguntas abiertas: pendientes de valoración docente.",
+
+    "Informe generado a partir de las decisiones del alumno.",
+
+    "Las respuestas requieren valoración docente.",
+
     "",
+
     "FIN DEL INFORME"
+
   ].join("\n");
 
   const blob = new Blob(
+
     ["\uFEFF", report],
+
     { type: "text/plain;charset=utf-8" }
+
   );
 
   const url = URL.createObjectURL(blob);
+
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = "Mi-reto-financiero.txt";
+
+  link.download = "Mi-presupuesto-informe.txt";
 
   document.body.appendChild(link);
+
   link.click();
+
   link.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => {
 
-  notice("Informe preparado para descargar.");
+    URL.revokeObjectURL(url);
+
+  }, 1000);
+
 }
 
+$("downloadAnytime").addEventListener(
+  "click",
+  downloadReport
+);
+
+
 // ==========================================
-// 9. REINICIO
+// 12. ACTUALIZACIÓN Y REINICIO
 // ==========================================
 
-$("reset").addEventListener("click", () => {
+function renderAll() {
+
+  renderBudget();
+
+  renderGoal();
+
+  $("currentMission").textContent =
+
+    state.phase === 7
+
+      ? "Resultados de la actividad"
+
+      : "Misión " + (state.phase + 1) +
+        " de 7 · " + TITLES[state.phase];
+
+  if (activeTab === "missions") {
+
+    renderMission();
+
+  }
+
+}
+
+$("resetAll").addEventListener("click", () => {
+
   if (!confirm(
+
     "¿Quieres reiniciar toda la actividad? " +
-    "Se eliminarán los movimientos, respuestas y objetivos."
-  )) return;
+
+    "Se borrarán los movimientos, los ahorros " +
+
+    "y las respuestas guardadas."
+
+  )) {
+
+    return;
+
+  }
 
   state = freshState();
 
-  $("entryForm").reset();
-  $("goalForm").reset();
+  resetEntryForm();
+
   $("transferAmount").value = "";
 
   save();
-  updateCategories();
+
   renderAll();
-  notice("Actividad reiniciada. Tu presupuesto está a cero.");
+
   go("context");
+
+  notice("Actividad reiniciada. Todos los importes están a cero.");
+
 });
 
+
 // ==========================================
-// 10. INICIALIZACIÓN
+// 13. INICIALIZACIÓN
 // ==========================================
 
 updateCategories();
+
 renderAll();
+
 go("context");
 
 </script>
